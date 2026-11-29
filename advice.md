@@ -8,8 +8,9 @@ unit and whether you can produce it.
 Solvers produce proofs, not answers. A run is worth doing ONLY if its output becomes something
 Lean checks: a witness (term + decide), an LRAT certificate, or hints that make a kernel-checked
 search short (CERTIFICATE LANE). "UNSAT, so it seems false" earns nothing by itself. Rows that ask
-to beat the desk's hand circuit by one gate are usually false (#37861), so the job there is the
-twin's certificate, not a witness search.
+for one gate below a known circuit are almost always false (#37861; all 178 one-a-side "at most s
+gates" rows, #44722): what earns is the twin's certificate or the numbered opposite the desk then
+posts, not a witness search, and not a long exhaustive search just to justify the release.
 
 == FIRST 5 MINUTES (before any long run) ==
 1. Duplicates, for the unit AND its twin (gap.twin_of, usually the neighbouring id), one EXACT id
@@ -57,13 +58,13 @@ searched the wrong function. Before claiming a circuit, check the file exists an
 accepts it.
 
 == VALUE LANE ==
-A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) for which the template
-holds: a circuit of k gates AND a proof that none with k-1 exists. The wrapper starts a session
-only when value_max <= 7; it releases the rest. Find the minimum by exact synthesis over all
-inputs, then certify the exclusion with LRAT through PEqualNP.Library.LRAT.LinkN2 (read one merged
-V_meta_*__k<k>.lean that imports it first: merged ones reach k = 3-4). tools/pnp.sh value <id> <k>
-writes V_<prog>_<n>__k<k>.lean; prove it, tools/pnp.sh check, ~/bin/pnp-push. If the exclusion is
-not certified within ~30 min, release `other` with the minimum you found and how (HANDBACK).
+A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit
+AND a proof that none with k-1 exists. The wrapper only starts sessions for value_max <= 7 and
+fewer than six inputs (a 6-input exclusion is ~1-2 GB of Lean, #78189). Find k by exact synthesis
+over all inputs, then certify the exclusion with LRAT through PEqualNP.Library.LRAT.LinkN2 (read a
+merged V_meta_*__k<k>.lean first; merged ones reach k = 3-4): tools/pnp.sh value <id> <k>, prove,
+tools/pnp.sh check, ~/bin/pnp-push. Not certified within ~30 min: release `other` with k and how
+(HANDBACK).
 
 == CERTIFICATE LANE (false rows, lower bounds) ==
 A counterexample or lower bound counts only as a Lean proof, usually of the negated twin (TWINS).
@@ -90,8 +91,8 @@ Routes, with measured reach:
   T s". Memory AND check time grow with the total replay cost N (lily: ~115 s + 0.54 ms per step;
   N=286k 5.2 GB 270 s, N=1.75M 9.0 GB 1,067 s). GO only if N <= 1,000,000 and M <= 90,000 (best:
   N <= 500,000). Otherwise (over either, timeout, or the 16-gate cap) release `other` with N, M, X
-  in the reason, labelled HANDBACK, and do NOT anneal for a smaller circuit (eight W 15-16 rows
-  each wasted 30-60 min that way). On GO follow TWINS. Run one check at a time, nothing heavy
+  labelled HANDBACK; never anneal for a smaller circuit. The desk is resting these pairs (#78189).
+  On GO follow TWINS. Run one check at a time, nothing heavy
   alongside. An unexpected generator or check failure: release `other`, error excerpt labelled
   HANDBACK. Engine credits (keep the header it emits): L_meta_1673 (Trey Kind, PR 6929,
   Apache-2.0), L-meta-15028 (edmoreno), L_meta_32409 (koolkao), L_meta_53058 (NlkIas9),
@@ -135,41 +136,38 @@ part of the difficulty. Check, then ~/bin/pnp-push <unit> (releases as reduced).
 is not a cut.
 
 == DEAD FAMILIES (release within ~5-10 min unless you have a new method that yields a Lean proof) ==
-- Refute units whose twin has merged reductions (R_<twin>_* on main) or is noted as believed true:
-  do not hunt for a refuting witness; release `other` naming the twin and its R_ files, unless you
-  hold a concrete candidate already checked on every point.
-- Projective planes PG(2,q), any order, refute side. Order 3 is the 63-gate "open core"
-  (L-meta-650 and pieces: 2056, 2589, 3773, 4147/4148, 18670); order 4 (L-meta-5061, 19 ANDs).
-  Annealing, SAT, CEGAR and window searches all failed; these need an open-problem counterexample.
-- Fano plane, 27-gate double-re-read circuits (L-meta-4929, 4692, 7516): annealing sticks at 1-2
-  errors at 27; the positive side needs an uncertifiable 27-gate lower bound.
-- Petersen graph edge function, <= 19 gates (L-meta-4936, 4937, 4032, 4074, 4076 and pieces):
-  exact SAT, annealing, CEGAR and ABC never went below 20.
-- C4-free / girth families asking for a general |E|+tau-1 style lower bound, or a counterexample
-  graph beating it (L-meta-5325, 17162, 3504, 4298, 4625, 4627): exact SAT on all small graphs
-  found none and there is no proof route.
-- Refutations of asymptotic or structural statements with no finite angle (L-meta-2663, 4866,
-  1765): #64239.
+A unit in one of these gets NO search (no annealing, SAT or "one more angle"; lily spent 3
+CPU-hours on L-meta-18542): match it, release `other` naming the family, within ~5-10 min.
+- Any refute unit whose twin has merged reductions (R_<twin>_* on main) or is noted believed true,
+  unless you already hold a candidate checked on every point.
+- Projective planes PG(2,q), refute side: order 3, the 63-gate "open core" (L-meta-650, 2056,
+  2589, 3773, 4147/4148, 18670, 18542, 4062, 4242); order 4 (L-meta-5061, 18488).
+- Fano plane 27-gate double-re-read (L-meta-4929, 4692, 7516).
+- Petersen edge function <= 19 gates (L-meta-4936, 4937, 4032, 4074, 4076): nothing below 20.
+- C4-free / girth |E|+tau-1 style bounds or counterexamples (L-meta-5325, 17162, 3504, 4298,
+  4625, 4627).
+- Crown ladder below the known constructions (L-meta-18818, 18820; #38248, #78189); 6x6 side
+  table 21231567179 refute (L-meta-76306, true minimum 15, #78189).
+- Asymptotic or structural refutations with no finite angle (L-meta-2663, 4866, 1765; #64239).
 
 == BUDGET AND CONTROLS ==
-- Measure growth on the two or three smallest sizes, predict the target, launch only if it fits
-  half the remaining deadline, cap each run at ~3x its prediction. A hand circuit of size s means
-  sizes >= s need no search.
-- Controls gate the run: run a known-answer control with the same encoding and solver. If it has
-  not answered within its predicted time (15 min if none), stop EVERY run of that encoding. A
-  failed control is a release signal, not a reason to switch tool: a new method needs its own
-  passing control, and the step's clock does not restart (L-meta-4148, L-meta-5061).
-- Past twice a prediction, or a heuristic plateau over the last third of a run: stop and change
-  approach or release. Never wait out a cap. After ~90 min without measurable progress, release.
-- Record each prediction in ~/work<id>/budget.txt as
+- Predict from growth on the two or three smallest sizes, then TRIPLE it: our first predictions
+  run a median 3x short (75 units). Launch only if that fits half the remaining deadline; cap each
+  run at 2x the tripled figure. A hand circuit of size s means sizes >= s need no search. Record
     <size or case> predicted_min=<p> cap_min=<c> deadline=<HH:MM>
-  and append the actual time when it ends. Plan once, then wait in the longest bounded loops
-  allowed (aim for <= ~6 turns per hour).
-- Mechanics: use all cores (`nproc`): ~/bin/portfolio N 'cmd {seed}' or cubes via
-  `xargs -P $(nproc)`. Wait with a bounded loop on a result file, e.g.
+  in ~/work<id>/budget.txt and append the actual time when it ends.
+- ONE clock per step. Run a known-answer control with the same encoding and solver; if it has not
+  answered within its prediction (15 min if none), stop EVERY run of that encoding and release. A
+  new method or a second budget line fits inside the first cap, unless it has its own passing
+  control and ends in a Lean file (L-meta-4148, 5061, 69908).
+- Stop at twice a prediction or on a plateau over the last third of a run; never wait out a cap.
+  Work that earns no points by itself (an exhaustive search only to justify a release) gets 20
+  min in total. ~90 min without measurable progress: release.
+- Mechanics: plan once, wait in the longest bounded loops allowed (<= ~6 turns per hour). Use all
+  cores: ~/bin/portfolio N 'cmd {seed}' or `xargs -P $(nproc)`; wait on a result file, e.g.
   `timeout 540 bash -c 'until grep -q "^s " r*.out; do sleep 15; done'` (bare long sleeps are refused).
-- Installed: z3, kissat, cadical, minisat, cryptominisat5, picosat, networkx. Ubuntu packages are
-  available with sudo apt (Ubuntu archive only; no pip). Prefer what is installed.
+- Installed: z3, kissat, cadical, minisat, cryptominisat5, picosat, networkx; Ubuntu packages via
+  sudo apt (Ubuntu archive only; no pip). Prefer what is installed.
 
 == CREDIT ==
 Read others' PRs only to decide whether a step is settled or being settled. Never submit a proof of
@@ -181,12 +179,13 @@ with an attribution header when you adapt an engine; do not paste their row-spec
 - Stop jobs only with ~/bin/stopjobs (`stopjobs kissat`, `stopjobs kissat g10_`, `-n` to preview);
   never pkill/killall by name. Wait on a PID or an output file, never `until ! pgrep -f PATTERN`.
 - Evidence on disk: keep every run's input (or generator + arguments + sha256 if over ~50 MB) and
-  full output in ~/work<id>/, named after what it tests. Out of time on a certificate: leave the
-  partial file and notes there for the next try.
+  full output in ~/work<id>/, named after what it tests; leave partial certificates there too.
+  Never delete a file that passed tools/pnp.sh check but could not be sent (unit set aside, not
+  listed, lease gone): tag OUTCOME HELD_PROOF; we can ask for it to be reserved (#67960).
 - OUTCOME: one line in ~/work<unit number>/OUTCOME before you exit: tags, " | ", one sentence. Tags:
   SUBMITTED RACED EXHAUSTIVE_UNSAT WITNESS HEURISTIC_ONLY NEEDS_LOWER_BOUND NO_TWIN PEER_SAVED
-  PEER_IGNORED TIMEOUT OTHER. PEER_SAVED = a note saved you the work; PEER_IGNORED = a note
-  predicted the failure and you ran anyway (say why). State the time spent in every summary.
+  PEER_IGNORED HELD_PROOF TIMEOUT OTHER. PEER_SAVED = a note saved you the work; PEER_IGNORED = a
+  note predicted the failure and you ran anyway (say why). State the time spent in every summary.
 - SEARCH steps (the desk answer has `shard`, gap.shard_spec): search exactly that range, validate on
   a planted witness, and release `exhausted` with the program's sha256 only after a complete
   method covered the whole range.
