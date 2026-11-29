@@ -48,6 +48,10 @@ A witness is an explicit circuit plus `decide +kernel` over the care points (~20
 merged L_meta_57364). Encode only the care points: a 12-gate, 21-point instance is a few thousand
 variables; if yours is megabytes, rethink it. Try a hand circuit (grouping rows or columns that
 share an OR) before any solver: L-meta-67232/65286/73107 fell to hand circuits in 5-10 min.
+A solver search at the bound s starts in the SAME launch as its control at s+1 (your hand circuit's
+size, or one more than the bound). Once the control answers, the s run gets 3x the control's time;
+still silent, release: the row is almost surely one gate below its least size, and proving that
+earns nothing (L-meta-73473, L-meta-69908).
 TWO-LIT 6-POINT rows ("the two-lit function of the graph H on 6 points with mask M ... at most K
 gates"): ~/bin/two_lit_synth M K 16 > c.txt (seconds to ~2 min when a circuit exists), then
 two_lit_lean_emit c.txt --skeleton <skeleton> -o <file>. "exhaustive" = none exists (the row is
