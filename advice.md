@@ -34,7 +34,7 @@ posts, not a witness search, and not a long exhaustive search just to justify th
    another copy of you) and this node's own ~/work<id>/OUTCOME: grep for the unit, twin and
    family. If either node already released THIS unit, release within a few minutes with the same
    reason, unless you have a genuinely different method or the advice has since changed the rule
-   that released it (e.g. a gen_not1 v2 NO-GO on M alone may be a GO under v3).
+   that released it (e.g. a gen_not1 NO-GO on memory alone may be a GO under v4).
 3. Discussions (DISCUSSIONS): by unit id AND by family phrase.
 4. Completability: proceed only if one of these holds; otherwise release now with the reason:
    - a witness claim with a fast finder (WITNESS LANE);
@@ -83,17 +83,18 @@ Routes, with measured reach:
   and add back the gates the restriction removed. Try it FIRST on 4x6 / 5x5 prove rows with
   bounds up to ~14 (local check 472 s on daisy). Smaller cores work too: L-meta-23809's 4x3 core
   refutes in 13 s where the full row needed 600+ table entries.
-- LIVE-SET ENGINE for "Can one NOT gate shorten edge detection" rows: use the GENERATOR (v3; v2 in
-  ~/opt/certgen.v2, v1 in ~/opt/certgen.v1). For the unit U (it proves U itself if U is the
-  positive statement, else its twin, name = gap.twin_of):
+- LIVE-SET ENGINE for "Can one NOT gate shorten edge detection" rows: use the GENERATOR (v4; v3
+  kept in ~/opt/certgen.pre-v4). For the unit U (it proves U itself if U is the positive
+  statement, else its twin, name = gap.twin_of):
     timeout 900 ~/bin/gen_not1 ~/pequalnp-proofs/.pnp/<U>.json -o ~/work<id>/twin.lean --report
   GO/NO-GO from its LAST line "... replay cost N ... largest M (est. peak X GB) | generator time
-  T s". Memory AND check time grow with the total replay cost N (lily: ~115 s + 0.54 ms per step;
-  N=286k 5.2 GB 270 s, N=1.75M 9.0 GB 1,067 s). GO only if N <= 1,000,000 and M <= 90,000 (best:
-  N <= 500,000). Otherwise (over either, timeout, or the 16-gate cap) release `other` with N, M, X
-  labelled HANDBACK; never anneal for a smaller circuit. The desk is resting these pairs (#78189).
-  On GO follow TWINS. Run one check at a time, nothing heavy
-  alongside. An unexpected generator or check failure: release `other`, error excerpt labelled
+  T s". v4 checks one kernel check at a time: memory follows M (~1 GB + 0.1 MB per step; 4.0 GB
+  at M=28k), check time follows N (1.4M steps = 1,017 CPU-s on lily, and the official checker
+  takes ~2x). GO only if N <= 1,000,000 and M <= 40,000 (best: N <= 500,000). Its "use theorem
+  instead of def" warnings are expected; do not change them. Otherwise (over either, timeout, or
+  the 16-gate cap) release `other` with N, M, X labelled HANDBACK; never anneal for a smaller
+  circuit. The desk is resting these pairs (#78189). On GO follow TWINS. Run one check at a time,
+  nothing heavy alongside. An unexpected generator or check failure: release `other`, error excerpt labelled
   HANDBACK. Engine credits (keep the header it emits): L_meta_1673 (Trey Kind, PR 6929,
   Apache-2.0), L-meta-15028 (edmoreno), L_meta_32409 (koolkao), L_meta_53058 (NlkIas9),
   L_meta_53108 (Dekelsb).
