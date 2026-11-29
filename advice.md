@@ -59,12 +59,15 @@ accepts it.
 
 == VALUE LANE ==
 A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit
-AND a proof that none with k-1 exists. The wrapper only starts sessions for value_max <= 7 and
-fewer than six inputs (a 6-input exclusion is ~1-2 GB of Lean, #78189). Find k by exact synthesis
-over all inputs, then certify the exclusion with LRAT through PEqualNP.Library.LRAT.LinkN2 (read a
-merged V_meta_*__k<k>.lean first; merged ones reach k = 3-4): tools/pnp.sh value <id> <k>, prove,
-tools/pnp.sh check, ~/bin/pnp-push. Not certified within ~30 min: release `other` with k and how
-(HANDBACK).
+AND a proof that none with k-1 exists; where the desk has no computed size, your k IS the result
+(A-224). The wrapper starts sessions for value_max <= 7. Contributors have landed exact sizes of
+5-7 gates on five inputs and 6-8 on six (A-224), so read a recent merged V_meta_*__k<k>.lean of
+the same input count and similar k first and follow its method (LRAT through
+PEqualNP.Library.LRAT.LinkN2 or otherwise). Find k by exact synthesis over all inputs; before
+building the exclusion, estimate its file size from the k-1 instance's LRAT and release if it
+would pass 512 KB (a 6-input exclusion at k = 8-9 was ~1-2 GB, #78189). tools/pnp.sh value <id>
+<k>, prove, tools/pnp.sh check, ~/bin/pnp-push. Not certified within ~30 min: release `other` with
+k and how (HANDBACK).
 
 == CERTIFICATE LANE (false rows, lower bounds) ==
 A counterexample or lower bound counts only as a Lean proof, usually of the negated twin (TWINS).
