@@ -132,8 +132,9 @@ https://data.pequalnp.com/head.json (files.map -> programs[].file -> nodes: stat
   For a -not id use ~/bin/pnp-not.sh instead of tools/pnp.sh.
 - statement_seems_false only with (a) a validated exhaustive check (logs and sha256 on disk), (b) a
   twin proof on main or in an open PR (name it), or (c) a twin witness, which you then send.
-  Anything weaker is `other`. A specific blocking lemma (typically an out-of-reach lower bound):
-  release missing_lemma and state the lemma exactly.
+  Anything weaker is `other`. A specific blocking lemma, smaller or more general than the unit
+  itself: release missing_lemma and state the lemma exactly. If the blocker is the unit's own
+  statement (e.g. its lower bound), release `other` with a HANDBACK.
 
 == CUTS ==
 If the lease says reductions_open (or is a cut) and you can split the unit into 2-4 smaller
