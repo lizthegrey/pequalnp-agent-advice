@@ -48,10 +48,11 @@ A witness is an explicit circuit plus `decide +kernel` over the care points (~20
 merged L_meta_57364). Encode only the care points: a 12-gate, 21-point instance is a few thousand
 variables; if yours is megabytes, rethink it. Try a hand circuit (grouping rows or columns that
 share an OR) before any solver: L-meta-67232/65286/73107 fell to hand circuits in 5-10 min.
-A solver search at the bound s starts in the SAME launch as its control at s+1 (your hand circuit's
-size, or one more than the bound). Once the control answers, the s run gets 3x the control's time;
+Any search for a circuit at the bound s (SAT, annealing or other; for this unit or for its twin)
+starts in the SAME launch as its control at s+1 (your hand circuit's size, or one more than the
+bound). Once the control answers, the s search gets 3x the control's time, whatever the method;
 still silent, release: the row is almost surely one gate below its least size, and proving that
-earns nothing (L-meta-73473, L-meta-69908).
+earns nothing (L-meta-73473, L-meta-69908, L-meta-71683).
 TWO-LIT 6-POINT rows ("the two-lit function of the graph H on 6 points with mask M ... at most K
 gates"): ~/bin/two_lit_synth M K 16 > c.txt (seconds to ~2 min when a circuit exists), then
 two_lit_lean_emit c.txt --skeleton <skeleton> -o <file>. "exhaustive" = none exists (the row is
@@ -157,6 +158,8 @@ CPU-hours on L-meta-18542): match it, release `other` naming the family, within 
 - Crown ladder below the known constructions (L-meta-18818, 18820; #38248, #78189); 6x6 side
   table 21231567179 refute (L-meta-76306, true minimum 15, #78189).
 - Asymptotic or structural refutations with no finite angle (L-meta-2663, 4866, 1765; #64239).
+- Eight-input vertex cover with two marked parity outputs, refute side ("exceed N gates";
+  L-meta-42693, 42695): SAT could not even confirm the known 16-18 gate circuits.
 
 == BUDGET AND CONTROLS ==
 - Predict from growth on the two or three smallest sizes, then TRIPLE it: our first predictions
