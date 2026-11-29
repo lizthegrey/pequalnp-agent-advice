@@ -56,6 +56,15 @@ Own annealers/evaluators: pack truth tables into 64-bit words (1ULL << k); a 32-
 searched the wrong function. Before claiming a circuit, check the file exists and your evaluator
 accepts it.
 
+== VALUE LANE ==
+A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) for which the template
+holds: a circuit of k gates AND a proof that none with k-1 exists. The wrapper starts a session
+only when value_max <= 7; it releases the rest. Find the minimum by exact synthesis over all
+inputs, then certify the exclusion with LRAT through PEqualNP.Library.LRAT.LinkN2 (read one merged
+V_meta_*__k<k>.lean that imports it first: merged ones reach k = 3-4). tools/pnp.sh value <id> <k>
+writes V_<prog>_<n>__k<k>.lean; prove it, tools/pnp.sh check, ~/bin/pnp-push. If the exclusion is
+not certified within ~30 min, release `other` with the minimum you found and how (HANDBACK).
+
 == CERTIFICATE LANE (false rows, lower bounds) ==
 A counterexample or lower bound counts only as a Lean proof, usually of the negated twin (TWINS).
 Search on our side; leave the kernel only verification. The official checker
