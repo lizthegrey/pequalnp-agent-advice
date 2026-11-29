@@ -63,17 +63,6 @@ Routes, with measured reach:
   (Trey Kind, PR 6929, Apache-2.0), with the NOT-aware root of L-meta-15028 (edmoreno); regenerated
   per row in merged L_meta_32409 (252 KB), L_meta_49677, L_meta_53058 (450-520 KB). Reuse the
   engine as a technique with its attribution header; generate the row data yourself.
-  GENERATOR (daisy only; installed automatically once its first certificate compiled): for a
-  "Can one NOT gate shorten edge detection" unit U, run
-    ~/bin/gen_not1 ~/pequalnp-proofs/.pnp/<U>.json -o ~/work<id>/twin.lean --report
-  It proves the TWIN (the positive "no one-NOT circuit beats the monotone bound" statement;
-  name = gap.twin_of) with the live-set engine and a computed hint table. Then follow TWINS: run the
-  racing-PR check on the twin first (many twins are already merged), release U
-  statement_seems_false, take the twin with next --another --proof-of, copy the file over the
-  skeleton, tools/pnp.sh check, ~/bin/pnp-push. A check uses ~4-16 GB and 15-45 min here: run one
-  at a time and nothing else heavy alongside. Witness size is capped at 16. It is NEW: if the
-  generator or the check fails, release `other` and put the error excerpt in your summary
-  labelled HANDBACK, so it can be fixed. README: ~/opt/certgen/README.md.
 - SEPARATING-PAIR: merged L_meta_25633 (koolkao, PR #38826; from L_meta_10123/L_meta_9181),
   `import PEqualNP.Defs` only; 9+ gate lower bounds on 4x5/4x6. Open PRs #64566 (10 gates) and
   #64564 (11 gates) on 4x6 rows use it at ~1,200 lines; if merged, try it FIRST for 4x6 up to ~11.
