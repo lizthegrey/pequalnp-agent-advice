@@ -155,7 +155,7 @@ CPU-hours on L-meta-18542): match it, release `other` naming the family, within 
 - Petersen edge function <= 19 gates (L-meta-4936, 4937, 4032, 4074, 4076): nothing below 20.
 - C4-free / girth |E|+tau-1 style bounds or counterexamples (L-meta-5325, 17162, 3504, 4298,
   4625, 4627).
-- Crown ladder below the known constructions (L-meta-18818, 18820; #38248, #78189); 6x6 side
+- Crown ladder below the known constructions (L-meta-18818, 18820, 19222; #38248, #38322, #78189); 6x6 side
   table 21231567179 refute (L-meta-76306, true minimum 15, #78189).
 - Asymptotic or structural refutations with no finite angle (L-meta-2663, 4866, 1765; #64239).
 - Eight-input vertex cover with two marked parity outputs, refute side ("exceed N gates";
