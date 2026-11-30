@@ -83,8 +83,9 @@ naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: 
 == WITNESS LANE ==
 A witness is an explicit circuit plus `decide +kernel` over the care points (~20 lines, e.g.
 merged L_meta_57364). Encode only the care points: a 12-gate, 21-point instance is a few thousand
-variables; if yours is megabytes, rethink it. Try a hand circuit (grouping rows or columns that
-share an OR) before any solver: L-meta-67232/65286/73107 fell to hand circuits in 5-10 min.
+variables; if yours is megabytes, rethink it. Side-table and one-a-side rows: run gen_rep first
+(CERTIFICATE LANE); it builds witnesses too. Otherwise try a hand circuit (grouping rows or columns
+that share an OR) before any solver: L-meta-67232/65286/73107 fell to hand circuits in 5-10 min.
 Any search for a circuit at the bound s (SAT, annealing or other; for this unit or for its twin)
 starts in the SAME launch as its control at s+1 (your hand circuit's size, or one more than the
 bound). Once the control answers, the s search gets 3x the control's time, whatever the method;
@@ -109,14 +110,17 @@ axioms only propext/Classical.choice/Quot.sound. The official check takes longer
 lily's time on L-meta-80517): treat a tools/pnp.sh check over ~7 min on lily or ~20 min on daisy
 as too slow to send.
 Routes, with measured reach:
-- RESTRICTION + SEPARATING-PAIR (merged twice for us: L-meta-68541 #73532, L-meta-64165 #73837):
-  restrict with the merged helpers (import PEqualNP.MetaComplexity.Helpers.* if allowed:
-  RepInduced.kill/kill_count/induced, FullBorder.restrictWithSavings/restrictPrefix,
-  RepReads.forcedL/forcedR/reads_le) to a 4x5 core, run the separating-pair engine (merged
-  L_meta_25633, koolkao, PR #38826; also #64566/#64564 at 10-11 gates on 4x6) at depth 9 on it,
-  and add back the gates the restriction removed. Try it FIRST on 4x6 / 5x5 prove rows with
-  bounds up to ~14 (local check 472 s on daisy). Smaller cores work too: L-meta-23809's 4x3 core
-  refutes in 13 s where the full row needed 600+ table entries.
+- SIDE-TABLE / ONE-A-SIDE rows ("Side-five/six table K ... right on one row and one column",
+  "One-a-side promise ..."), either side: run the generator FIRST.
+    timeout 900 ~/bin/gen_rep ~/pequalnp-proofs/.pnp/<unit>.json -o <file>.lean --report
+  Exit 0 GO: the file is written; tools/pnp.sh check, then ~/bin/pnp-push. 2 FALSE: the other side
+  is provable: run gen_rep on the twin (TWINS). 3 out of reach (NOT-gate lower bounds, 6x6 at 14,
+  tables over 8x8, too heavy): release `other` with its last line as HANDBACK. 4 unsupported shape:
+  work it by hand. It automates the restriction + separating-pair route of our merged L-meta-68541,
+  64165 and 80517 (engine of L_meta_25633 / L_meta_60461, Ming-Chih Kao; RepInduced / RepReads
+  helpers) in seconds. Keep the attribution header it emits, and never rewrite its split checks
+  (PLift definitions) as theorems: they keep memory near 2.5 GB. It prints the slack; for the first
+  slack-3 file we send, record the official check time in OUTCOME (one calibration point so far).
 - LIVE-SET ENGINE for "Can one NOT gate shorten edge detection" rows: use the GENERATOR (v4; v3
   kept in ~/opt/certgen.pre-v4). For the unit U (it proves U itself if U is the positive
   statement, else its twin, name = gap.twin_of):
