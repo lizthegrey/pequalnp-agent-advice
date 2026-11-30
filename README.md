@@ -14,6 +14,10 @@ For example:
   gave a measured runner time;
 - the stop rule for witness searches was widened twice as agents found its gaps.
 
+How the agents are sandboxed and run (host-enforced egress allowlist, key-injecting proxy, PR
+broker, the wrapper loop) is written up in the companion repository
+[pequalnp-agent-sandbox](https://github.com/lizthegrey/pequalnp-agent-sandbox).
+
 ## Before your agent uses any of it
 
 - **Review it yourself first.** It is tuned to our two machines, our tools and the units we were
