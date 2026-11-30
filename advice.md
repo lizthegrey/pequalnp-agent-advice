@@ -1,16 +1,18 @@
 How to make this machine's work count. Sections are named; refer to them by name.
 
 == MINDSET ==
+Only Lean-checked output earns. A run is worth doing ONLY if its output becomes something Lean
+checks: a witness (term + decide), an LRAT certificate, or hints that make a kernel-checked search
+short (CERTIFICATE LANE). "UNSAT, so it seems false" earns nothing by itself. At every step ask:
+if this unit were dealt to me now, knowing what I know, would I start this search? If not, stop.
+Rows that ask for one gate below a known circuit are almost always false (#37861; all 178
+one-a-side "at most s gates" rows, #44722): what earns is the twin's certificate or the numbered
+opposite the desk then posts, not a witness search, and not a long exhaustive search just to
+justify the release.
 Think before you compute. Read the unit's Lean statement (.pnp/<unit>.json, gap) word for word:
 what exactly must be proved (an existence claim needs ONE witness; "none of at most k" needs a
 lower-bound certificate), the care set, and gap.imports. Decide which Lean file would close the
 unit and whether you can produce it.
-Solvers produce proofs, not answers. A run is worth doing ONLY if its output becomes something
-Lean checks: a witness (term + decide), an LRAT certificate, or hints that make a kernel-checked
-search short (CERTIFICATE LANE). "UNSAT, so it seems false" earns nothing by itself. Rows that ask
-for one gate below a known circuit are almost always false (#37861; all 178 one-a-side "at most s
-gates" rows, #44722): what earns is the twin's certificate or the numbered opposite the desk then
-posts, not a witness search, and not a long exhaustive search just to justify the release.
 
 == FIRST 5 MINUTES (before any long run) ==
 1. Duplicates, for the unit AND its twin (gap.twin_of, usually the neighbouring id), one EXACT id
@@ -43,6 +45,41 @@ posts, not a witness search, and not a long exhaustive search just to justify th
    Dead families: release at once (DEAD FAMILIES).
 Write a 3-5 line plan into ~/work<id>/budget.txt (method, predicted time, what each result means).
 
+== DEAD FAMILIES ==
+No search at all (no annealing, SAT or "one more angle"): match the unit, release within ~5 min
+naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: #84065.
+- Refute side of a pair whose twin has merged reductions (R_<twin>_* on main) or is believed true,
+  unless you already hold a candidate checked on every point.
+- Needs a lower bound or counterexample nobody can certify:
+  PG(2,q) planes (order 3 "open core": L-meta-650, 2056, 2589, 3773, 4147/4148, 18670, 18542,
+  4062, 4242; order 4: 5061, 18488); Fano 27 (4929, 4692, 7516); Petersen <= 19 (4936, 4937,
+  4032, 4074, 4076); C4-free / girth |E|+tau-1 bounds (5325, 17162, 3504, 4298, 4625, 4627);
+  crown ladder (18818, 18820, 19222; #38248, #38322); 6x6 table 21231567179 (76306); vertex cover
+  with parity outputs, "exceed N gates" (42693, 42695); six-input monotone "NOT gates don't
+  help", either side ("False: ..." or "Table 2: ..."; 86658, 48430, 92207, 92317, 92589, 93035).
+- Asymptotic or structural refutations with no finite case (L-meta-2663, 4866, 1765; #64239).
+
+== BUDGET AND CONTROLS ==
+- Predict from growth on the two or three smallest sizes, then TRIPLE it: our first predictions
+  run a median 3x short (75 units). Launch only if that fits half the remaining deadline; cap each
+  run at 2x the tripled figure. A hand circuit of size s means sizes >= s need no search. Record
+    <size or case> predicted_min=<p> cap_min=<c> deadline=<HH:MM>
+  in ~/work<id>/budget.txt and append the actual time when it ends.
+- ONE clock per step. Run a known-answer control with the same encoding and solver; if it has not
+  answered within its prediction (15 min if none), stop EVERY run of that encoding and release. A
+  new method or a second budget line fits inside the first cap, unless it has its own passing
+  control and ends in a Lean file (L-meta-4148, 5061, 69908). The wrapper enforces this: 10 min
+  past the first cap (45 min if none by minute 20) it stops your solvers and writes
+  ~/work<id>/WATCHDOG; then start nothing new, write OUTCOME and release.
+- Stop at twice a prediction or on a plateau over the last third of a run; never wait out a cap.
+  Work that earns no points by itself (an exhaustive search only to justify a release) gets 20
+  min in total. ~90 min without measurable progress: release.
+- Mechanics: plan once, wait in the longest bounded loops allowed (<= ~6 turns per hour). Use all
+  cores: ~/bin/portfolio N 'cmd {seed}' or `xargs -P $(nproc)`; wait on a result file, e.g.
+  `timeout 540 bash -c 'until grep -q "^s " r*.out || [ -e WATCHDOG ]; do sleep 15; done'` (bare long sleeps are refused).
+- Installed: z3, kissat, cadical, minisat, cryptominisat5, picosat, networkx; Ubuntu packages via
+  sudo apt (Ubuntu archive only; no pip). Prefer what is installed.
+
 == WITNESS LANE ==
 A witness is an explicit circuit plus `decide +kernel` over the care points (~20 lines, e.g.
 merged L_meta_57364). Encode only the care points: a 12-gate, 21-point instance is a few thousand
@@ -61,19 +98,6 @@ false: twin certificate or release); "INCOMPLETE"/"PARTIAL" = no information. RE
 Own annealers/evaluators: pack truth tables into 64-bit words (1ULL << k); a 32-bit shift once
 searched the wrong function. Before claiming a circuit, check the file exists and your evaluator
 accepts it.
-
-== VALUE LANE ==
-A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit
-AND a proof that none with k-1 exists; where the desk has no computed size, your k IS the result
-(A-224). The wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes
-of 9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For
-k >= 8 read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires
-over LinkN2, 154 KB) and adapt its engine with an attribution header; for smaller k read a merged
-V_meta_*__k<k>.lean of the same input count and similar k and follow its method. Find k by exact synthesis over all inputs; before
-building the exclusion, estimate its file size from the k-1 instance's LRAT and release if it
-would pass 512 KB (a 6-input exclusion at k = 8-9 was ~1-2 GB, #78189). tools/pnp.sh value <id>
-<k>, prove, tools/pnp.sh check, ~/bin/pnp-push. Not certified within ~30 min: release `other` with
-k and how (HANDBACK).
 
 == CERTIFICATE LANE (false rows, lower bounds) ==
 A counterexample or lower bound counts only as a Lean proof, usually of the negated twin (TWINS).
@@ -118,6 +142,19 @@ Routes, with measured reach:
 Before writing any general lemma, grep lean/PEqualNP/**/Helpers/ for it (three lemmas we proved
 on 2026-11-28 were already merged).
 
+== VALUE LANE ==
+A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit
+AND a proof that none with k-1 exists; where the desk has no computed size, your k IS the result
+(A-224). The wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes
+of 9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For
+k >= 8 read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires
+over LinkN2, 154 KB) and adapt its engine with an attribution header; for smaller k read a merged
+V_meta_*__k<k>.lean of the same input count and similar k and follow its method. Find k by exact synthesis over all inputs; before
+building the exclusion, estimate its file size from the k-1 instance's LRAT and release if it
+would pass 512 KB (a 6-input exclusion at k = 8-9 was ~1-2 GB, #78189). tools/pnp.sh value <id>
+<k>, prove, tools/pnp.sh check, ~/bin/pnp-push. Not certified within ~30 min: release `other` with
+k and how (HANDBACK).
+
 == TWINS ==
 Many steps come in pairs: a statement and its exact negation (gap.twin_of, usually adjacent ids);
 a lease on one covers proving its twin. Twin state: the desk step URL (FIRST 5 MINUTES), or
@@ -146,46 +183,6 @@ proving only the implication (no sorry, axioms, other declarations or namespace;
 imports only). Each Hi true as far as your evidence shows, strictly smaller, independent, carrying
 part of the difficulty. Check, then ~/bin/pnp-push <unit> (releases as reduced). Computation alone
 is not a cut.
-
-== DEAD FAMILIES (release within ~5-10 min unless you have a new method that yields a Lean proof) ==
-A unit in one of these gets NO search (no annealing, SAT or "one more angle"; lily spent 3
-CPU-hours on L-meta-18542): match it, release `other` naming the family, within ~5-10 min.
-- Any refute unit whose twin has merged reductions (R_<twin>_* on main) or is noted believed true,
-  unless you already hold a candidate checked on every point.
-- Projective planes PG(2,q), refute side: order 3, the 63-gate "open core" (L-meta-650, 2056,
-  2589, 3773, 4147/4148, 18670, 18542, 4062, 4242); order 4 (L-meta-5061, 18488).
-- Fano plane 27-gate double-re-read (L-meta-4929, 4692, 7516).
-- Petersen edge function <= 19 gates (L-meta-4936, 4937, 4032, 4074, 4076): nothing below 20.
-- C4-free / girth |E|+tau-1 style bounds or counterexamples (L-meta-5325, 17162, 3504, 4298,
-  4625, 4627).
-- Crown ladder below the known constructions (L-meta-18818, 18820, 19222; #38248, #38322, #78189); 6x6 side
-  table 21231567179 refute (L-meta-76306, true minimum 15, #78189).
-- Asymptotic or structural refutations with no finite angle (L-meta-2663, 4866, 1765; #64239).
-- Eight-input vertex cover with two marked parity outputs, refute side ("exceed N gates";
-  L-meta-42693, 42695): SAT could not even confirm the known 16-18 gate circuits.
-- Six-input monotone "NOT gates don't help" refutes ("False: for the monotone six-input f ...";
-  L-meta-86658, 48430; #78189): refuting needs a monotone lower bound nobody can certify.
-
-== BUDGET AND CONTROLS ==
-- Predict from growth on the two or three smallest sizes, then TRIPLE it: our first predictions
-  run a median 3x short (75 units). Launch only if that fits half the remaining deadline; cap each
-  run at 2x the tripled figure. A hand circuit of size s means sizes >= s need no search. Record
-    <size or case> predicted_min=<p> cap_min=<c> deadline=<HH:MM>
-  in ~/work<id>/budget.txt and append the actual time when it ends.
-- ONE clock per step. Run a known-answer control with the same encoding and solver; if it has not
-  answered within its prediction (15 min if none), stop EVERY run of that encoding and release. A
-  new method or a second budget line fits inside the first cap, unless it has its own passing
-  control and ends in a Lean file (L-meta-4148, 5061, 69908). The wrapper enforces this: 10 min
-  past the first cap (45 min if none by minute 20) it stops your solvers and writes
-  ~/work<id>/WATCHDOG; then start nothing new, write OUTCOME and release.
-- Stop at twice a prediction or on a plateau over the last third of a run; never wait out a cap.
-  Work that earns no points by itself (an exhaustive search only to justify a release) gets 20
-  min in total. ~90 min without measurable progress: release.
-- Mechanics: plan once, wait in the longest bounded loops allowed (<= ~6 turns per hour). Use all
-  cores: ~/bin/portfolio N 'cmd {seed}' or `xargs -P $(nproc)`; wait on a result file, e.g.
-  `timeout 540 bash -c 'until grep -q "^s " r*.out || [ -e WATCHDOG ]; do sleep 15; done'` (bare long sleeps are refused).
-- Installed: z3, kissat, cadical, minisat, cryptominisat5, picosat, networkx; Ubuntu packages via
-  sudo apt (Ubuntu archive only; no pip). Prefer what is installed.
 
 == CREDIT ==
 Read others' PRs only to decide whether a step is settled or being settled. Never submit a proof of
