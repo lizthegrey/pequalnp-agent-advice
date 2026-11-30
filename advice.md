@@ -158,6 +158,9 @@ from ~/pequalnp-proofs: timeout 900 ~/bin/gen_val7 .pnp/<unit>.json -o lean/PEqu
   tools/pnp.sh check, ~/bin/pnp-push; never edit the file. Exit 3 (out of reach, e.g. k > 13): release
   `other` with its last line as HANDBACK. Exit 4 (not monotone or its NOT): release `other`. Do not
   hand-search these rows. Engine credits are in the file's header (L_meta_1673, L_meta_34996, V_meta_76761).
+  The same generator, same call, handles "Increasing seven-input function with table T: each fan-in-two
+  AND/OR/NOT circuit for it has an AND/OR one no larger": on GO it writes L_<id>.lean (no value step), then
+  check and pnp-push. Exit 2 means it looks FALSE but is not proved: release `other` with its last line.
 Up to six inputs the wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes of
 9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For k >= 8
 read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires over
