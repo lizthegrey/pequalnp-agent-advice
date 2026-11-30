@@ -152,7 +152,13 @@ on 2026-11-28 were already merged).
 == VALUE LANE ==
 A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit AND
 a proof that none with k-1 exists; where the desk has no computed size, your k IS the result
-(A-224). The wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes of
+(A-224). SEVEN OR EIGHT INPUTS ("The 7-input function with table ..."): run the generator FIRST,
+from ~/pequalnp-proofs: timeout 900 ~/bin/gen_val7 .pnp/<unit>.json -o lean/PEqualNP/Outside/ --report
+  Exit 0 GO names k and writes V_<id>__k<k>.lean: tools/pnp.sh value <unit> <k> (keeps that file),
+  tools/pnp.sh check, ~/bin/pnp-push; never edit the file. Exit 3 (out of reach, e.g. k > 13): release
+  `other` with its last line as HANDBACK. Exit 4 (not monotone or its NOT): release `other`. Do not
+  hand-search these rows. Engine credits are in the file's header (L_meta_1673, L_meta_34996, V_meta_76761).
+Up to six inputs the wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes of
 9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For k >= 8
 read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires over
 LinkN2, 154 KB) and adapt its engine with an attribution header; for smaller k read a merged
