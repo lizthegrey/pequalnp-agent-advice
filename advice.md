@@ -114,13 +114,13 @@ Routes, with measured reach:
   "One-a-side promise ..."), either side: run the generator FIRST.
     timeout 900 ~/bin/gen_rep ~/pequalnp-proofs/.pnp/<unit>.json -o <file>.lean --report
   Exit 0 GO: the file is written; tools/pnp.sh check, then ~/bin/pnp-push. 2 FALSE: the other side
-  is provable: run gen_rep on the twin (TWINS). 3 out of reach (a NOT-gate bound within one gate of
-  the least size, 6x6 at 14, tables over 8x8, too heavy): release `other` with its last line as
+  is provable: run gen_rep on the twin (TWINS). 3 out of reach (a NOT-gate bound above 9 on 5x5 or
+  above 8 on 4x4, 6x6 at 14, tables over 8x8, too heavy): release `other` with its last line as
   HANDBACK. 4 unsupported shape (incl. extra conditions it cannot prove): work it by hand. AND/OR
   bounds use the restriction + separating-pair route of our merged L-meta-68541, 64165 and 80517
   (engine of L_meta_25633 / L_meta_60461; RepInduced / RepReads helpers); AND/OR/NOT bounds use a
-  second engine from L_meta_75642 (both Ming-Chih Kao) and close bounds about two below the least
-  size. False witness rows answer in seconds. Keep the attribution header it emits, and never
+  second engine from L_meta_75642 (both Ming-Chih Kao), whose reach is set by the table, not the
+  true minimum: bounds up to 9 on 5x5 and 8 on 4x4. False witness rows answer in seconds. Keep the attribution header it emits, and never
   rewrite its split checks (PLift definitions) as theorems: they keep memory near 2.5 GB. It prints the slack; for the first
   slack-3 file we send, record the official check time in OUTCOME (one calibration point so far).
 - LIVE-SET ENGINE for "Can one NOT gate shorten edge detection" rows: use the GENERATOR (v4; v3
