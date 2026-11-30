@@ -80,8 +80,9 @@ Search on our side; leave the kernel only verification. The official checker
 (.github/workflows/authoritative.yml): 2 cores, 3 Lean threads, a TIME LIMIT OF 20 MINUTES for the
 proof file (+4 min per outside module imported), memory = runner RAM - 3 GB (~12.7 GB on the
 16 GB runners merged certificates pass on) plus swap. One file <= 512 KB, no native_decide,
-axioms only propext/Classical.choice/Quot.sound. Our VMs are slower per core than its runners:
-treat a tools/pnp.sh check over ~15 min on lily or ~40 min on daisy as too slow to send.
+axioms only propext/Classical.choice/Quot.sound. The official check takes longer than ours (2.8x
+lily's time on L-meta-80517): treat a tools/pnp.sh check over ~7 min on lily or ~20 min on daisy
+as too slow to send.
 Routes, with measured reach:
 - RESTRICTION + SEPARATING-PAIR (merged twice for us: L-meta-68541 #73532, L-meta-64165 #73837):
   restrict with the merged helpers (import PEqualNP.MetaComplexity.Helpers.* if allowed:
