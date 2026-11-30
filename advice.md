@@ -128,12 +128,10 @@ Routes, with measured reach:
   kept in ~/opt/certgen.pre-v4). For the unit U (it proves U itself if U is the positive
   statement, else its twin, name = gap.twin_of):
     timeout 900 ~/bin/gen_not1 ~/pequalnp-proofs/.pnp/<U>.json -o ~/work<id>/twin.lean --report
-  GO/NO-GO from its LAST line "... replay cost N ... largest M (est. peak X GB) | generator time
-  T s". v4 checks one kernel check at a time: memory follows M (~1 GB + 0.1 MB per step; 4.0 GB
-  at M=28k), check time follows N. GO only if N <= 600,000 and M <= 40,000; then the send rule
-  (check time, above) decides. Its "use theorem
-  instead of def" warnings are expected; do not change them. Otherwise (over either, timeout, or
-  the 16-gate cap) release `other` with N, M, X labelled HANDBACK; never anneal for a smaller
+  Its LAST line starts with GO or NO-GO and gives an estimated local check time (v5: GO up to ~400 s;
+  a NO-GO exits 3 and writes no file). On GO the send rule (check time, above) still decides. Its
+  "use theorem instead of def" warnings are expected; do not change them. Otherwise (NO-GO, timeout, or
+  the 16-gate cap) release `other` with its last line labelled HANDBACK; never anneal for a smaller
   circuit. The desk is resting these pairs (#78189). On GO follow TWINS. Run one check at a time,
   nothing heavy alongside. An unexpected generator or check failure: release `other`, error excerpt labelled
   HANDBACK. Engine credits (keep the header it emits): L_meta_1673 (Trey Kind, PR 6929,
