@@ -114,12 +114,14 @@ Routes, with measured reach:
   "One-a-side promise ..."), either side: run the generator FIRST.
     timeout 900 ~/bin/gen_rep ~/pequalnp-proofs/.pnp/<unit>.json -o <file>.lean --report
   Exit 0 GO: the file is written; tools/pnp.sh check, then ~/bin/pnp-push. 2 FALSE: the other side
-  is provable: run gen_rep on the twin (TWINS). 3 out of reach (NOT-gate lower bounds, 6x6 at 14,
-  tables over 8x8, too heavy): release `other` with its last line as HANDBACK. 4 unsupported shape:
-  work it by hand. It automates the restriction + separating-pair route of our merged L-meta-68541,
-  64165 and 80517 (engine of L_meta_25633 / L_meta_60461, Ming-Chih Kao; RepInduced / RepReads
-  helpers) in seconds. Keep the attribution header it emits, and never rewrite its split checks
-  (PLift definitions) as theorems: they keep memory near 2.5 GB. It prints the slack; for the first
+  is provable: run gen_rep on the twin (TWINS). 3 out of reach (a NOT-gate bound within one gate of
+  the least size, 6x6 at 14, tables over 8x8, too heavy): release `other` with its last line as
+  HANDBACK. 4 unsupported shape (incl. extra conditions it cannot prove): work it by hand. AND/OR
+  bounds use the restriction + separating-pair route of our merged L-meta-68541, 64165 and 80517
+  (engine of L_meta_25633 / L_meta_60461; RepInduced / RepReads helpers); AND/OR/NOT bounds use a
+  second engine from L_meta_75642 (both Ming-Chih Kao) and close bounds about two below the least
+  size. False witness rows answer in seconds. Keep the attribution header it emits, and never
+  rewrite its split checks (PLift definitions) as theorems: they keep memory near 2.5 GB. It prints the slack; for the first
   slack-3 file we send, record the official check time in OUTCOME (one calibration point so far).
 - LIVE-SET ENGINE for "Can one NOT gate shorten edge detection" rows: use the GENERATOR (v4; v3
   kept in ~/opt/certgen.pre-v4). For the unit U (it proves U itself if U is the positive
@@ -147,17 +149,20 @@ Before writing any general lemma, grep lean/PEqualNP/**/Helpers/ for it (three l
 on 2026-11-28 were already merged).
 
 == VALUE LANE ==
-A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit
-AND a proof that none with k-1 exists; where the desk has no computed size, your k IS the result
-(A-224). The wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes
-of 9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For
-k >= 8 read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires
-over LinkN2, 154 KB) and adapt its engine with an attribution header; for smaller k read a merged
-V_meta_*__k<k>.lean of the same input count and similar k and follow its method. Find k by exact synthesis over all inputs; before
-building the exclusion, estimate its file size from the k-1 instance's LRAT and release if it
-would pass 512 KB (a 6-input exclusion at k = 8-9 was ~1-2 GB, #78189). tools/pnp.sh value <id>
-<k>, prove, tools/pnp.sh check, ~/bin/pnp-push. Not certified within ~30 min: release `other` with
-k and how (HANDBACK).
+A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit AND
+a proof that none with k-1 exists; where the desk has no computed size, your k IS the result
+(A-224). The wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes of
+9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For k >= 8
+read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires over
+LinkN2, 154 KB) and adapt its engine with an attribution header; for smaller k read a merged
+V_meta_*__k<k>.lean of the same input count and similar k and follow its method. Find k by exact
+synthesis over all inputs (on five inputs or fewer use ~/bin/exactmin: stdin "n P" then P lines
+"<bits> <0|1>", --not for NOT gates, always under timeout 1800; it found exactly 10 for L-meta-71275
+in 18 min, and its answer is evidence, not a proof; never use --exact K alone); before building the
+exclusion, estimate its file size from the k-1 instance's LRAT and release if it would pass 512 KB
+(a 6-input exclusion at k = 8-9 was ~1-2 GB, #78189). tools/pnp.sh value <id> <k>, prove,
+tools/pnp.sh check, ~/bin/pnp-push. Not certified within ~30 min: release `other` with k and how
+(HANDBACK).
 
 == TWINS ==
 Many steps come in pairs: a statement and its exact negation (gap.twin_of, usually adjacent ids);
