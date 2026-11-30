@@ -106,9 +106,10 @@ Search on our side; leave the kernel only verification. The official checker
 (.github/workflows/authoritative.yml): 2 cores, 3 Lean threads, a TIME LIMIT OF 20 MINUTES for the
 proof file (+4 min per outside module imported), memory = runner RAM - 3 GB (~12.7 GB on the
 16 GB runners merged certificates pass on) plus swap. One file <= 512 KB, no native_decide,
-axioms only propext/Classical.choice/Quot.sound. The official check takes longer than ours (2.8x
-lily's time on L-meta-80517): treat a tools/pnp.sh check over ~7 min on lily or ~20 min on daisy
-as too slow to send.
+axioms only propext/Classical.choice/Quot.sound. The official check takes 2-3x our time
+(L-meta-51996 checked in 10 min on lily and timed out officially twice). SEND ONLY IF tools/pnp.sh
+check finishes within ~6 min on lily or ~17 min on daisy, whatever route or generator made the
+file; otherwise release `other` with the check time, labelled HANDBACK.
 Routes, with measured reach:
 - SIDE-TABLE / ONE-A-SIDE rows ("Side-five/six table K ... right on one row and one column",
   "One-a-side promise ..."), either side: run the generator FIRST.
@@ -129,8 +130,8 @@ Routes, with measured reach:
     timeout 900 ~/bin/gen_not1 ~/pequalnp-proofs/.pnp/<U>.json -o ~/work<id>/twin.lean --report
   GO/NO-GO from its LAST line "... replay cost N ... largest M (est. peak X GB) | generator time
   T s". v4 checks one kernel check at a time: memory follows M (~1 GB + 0.1 MB per step; 4.0 GB
-  at M=28k), check time follows N (1.4M steps = 1,017 CPU-s on lily, and the official checker
-  takes ~2x). GO only if N <= 1,000,000 and M <= 40,000 (best: N <= 500,000). Its "use theorem
+  at M=28k), check time follows N. GO only if N <= 600,000 and M <= 40,000; then the send rule
+  (check time, above) decides. Its "use theorem
   instead of def" warnings are expected; do not change them. Otherwise (over either, timeout, or
   the 16-gate cap) release `other` with N, M, X labelled HANDBACK; never anneal for a smaller
   circuit. The desk is resting these pairs (#78189). On GO follow TWINS. Run one check at a time,
