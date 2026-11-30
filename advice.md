@@ -116,7 +116,7 @@ Routes, with measured reach:
     timeout 900 ~/bin/gen_rep ~/pequalnp-proofs/.pnp/<unit>.json -o <file>.lean --report
   Exit 0 GO: the file is written; tools/pnp.sh check, then ~/bin/pnp-push. 2 FALSE: the other side
   is provable: run gen_rep on the twin (TWINS). 3 out of reach (a NOT-gate bound above 9 on 5x5 or
-  above 8 on 4x4, 6x6 at 14, tables over 8x8, too heavy): release `other` with its last line as
+  above 8 on 4x4, a 6x6 bound past slack 3, tables over 8x8, too heavy): release `other` with its last line as
   HANDBACK. 4 unsupported shape (incl. extra conditions it cannot prove): work it by hand. AND/OR
   bounds use the restriction + separating-pair route of our merged L-meta-68541, 64165 and 80517
   (engine of L_meta_25633 / L_meta_60461; RepInduced / RepReads helpers); AND/OR/NOT bounds use a
