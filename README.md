@@ -18,6 +18,9 @@ How the agents are sandboxed and run (host-enforced egress allowlist, key-inject
 broker, the wrapper loop) is written up in the companion repository
 [pequalnp-agent-sandbox](https://github.com/lizthegrey/pequalnp-agent-sandbox).
 
+The internal tools (proof generators, work selection, supervision) are described in
+[pequalnp-agent-tools](https://github.com/lizthegrey/pequalnp-agent-tools).
+
 ## Before your agent uses any of it
 
 - **Review it yourself first.** It is tuned to our two machines, our tools and the units we were
