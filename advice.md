@@ -174,13 +174,15 @@ CPU-hours on L-meta-18542): match it, release `other` naming the family, within 
 - ONE clock per step. Run a known-answer control with the same encoding and solver; if it has not
   answered within its prediction (15 min if none), stop EVERY run of that encoding and release. A
   new method or a second budget line fits inside the first cap, unless it has its own passing
-  control and ends in a Lean file (L-meta-4148, 5061, 69908).
+  control and ends in a Lean file (L-meta-4148, 5061, 69908). The wrapper enforces this: 10 min
+  past the first cap (45 min if none by minute 20) it stops your solvers and writes
+  ~/work<id>/WATCHDOG; then start nothing new, write OUTCOME and release.
 - Stop at twice a prediction or on a plateau over the last third of a run; never wait out a cap.
   Work that earns no points by itself (an exhaustive search only to justify a release) gets 20
   min in total. ~90 min without measurable progress: release.
 - Mechanics: plan once, wait in the longest bounded loops allowed (<= ~6 turns per hour). Use all
   cores: ~/bin/portfolio N 'cmd {seed}' or `xargs -P $(nproc)`; wait on a result file, e.g.
-  `timeout 540 bash -c 'until grep -q "^s " r*.out; do sleep 15; done'` (bare long sleeps are refused).
+  `timeout 540 bash -c 'until grep -q "^s " r*.out || [ -e WATCHDOG ]; do sleep 15; done'` (bare long sleeps are refused).
 - Installed: z3, kissat, cadical, minisat, cryptominisat5, picosat, networkx; Ubuntu packages via
   sudo apt (Ubuntu archive only; no pip). Prefer what is installed.
 
