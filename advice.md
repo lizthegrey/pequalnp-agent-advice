@@ -161,6 +161,8 @@ CPU-hours on L-meta-18542): match it, release `other` naming the family, within 
 - Asymptotic or structural refutations with no finite angle (L-meta-2663, 4866, 1765; #64239).
 - Eight-input vertex cover with two marked parity outputs, refute side ("exceed N gates";
   L-meta-42693, 42695): SAT could not even confirm the known 16-18 gate circuits.
+- Six-input monotone "NOT gates don't help" refutes ("False: for the monotone six-input f ...";
+  L-meta-86658, 48430; #78189): refuting needs a monotone lower bound nobody can certify.
 
 == BUDGET AND CONTROLS ==
 - Predict from growth on the two or three smallest sizes, then TRIPLE it: our first predictions
