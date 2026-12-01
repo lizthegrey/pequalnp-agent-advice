@@ -70,7 +70,7 @@ naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: 
   conjectures: no finite search settles them.
 - Six-input monotone "NOT gates don't help": the "False: ..." side is DEAD (the claims are true:
   others merged 14 of the 17 prove sides we saw). The prove side ("Table N: for the monotone
-  six-input f ...") is NOT dead: run gen_val7 first (VALUE LANE).
+  six-input f ...") is NOT dead: run certgen first (CERTGEN FIRST).
 - Asymptotic or structural refutations with no finite case (L-meta-2663, 4866, 1765; #64239).
 
 == BUDGET AND CONTROLS ==
@@ -103,19 +103,37 @@ naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: 
 - Installed: z3, kissat, cadical, minisat, cryptominisat5, picosat, networkx; Ubuntu packages via
   sudo apt (Ubuntu archive only; no pip). Prefer what is installed.
 
+== CERTGEN FIRST ==
+One call routes every unit a generator can take (floors, "at most K" rows, side tables, one-a-side,
+two-lit, value steps, "NOT gates save nothing", one-NOT edge rows) to the right generators in order:
+    cd ~/pequalnp-proofs && timeout 900 ~/bin/certgen .pnp/<unit>.json -o lean/PEqualNP/Outside/ --report
+Read only its LAST line:
+- `GO` (exit 0): the unit file is written (a value step: V_<id>__k<k>.lean, then tools/pnp.sh value <unit>
+  <k>). tools/pnp.sh check, then ~/bin/pnp-push; the send rule (CERTIFICATE LANE) still decides.
+- `FALSE` (exit 2): the posted statement is false; the line names the EVIDENCE file, the proof of the
+  opposite, beside the unit record. It is never a file for this unit: do not move it into the Lean tree or
+  submit it. If the evidence is L_<twin>.lean for a one-NOT unit, it IS the twin's unit file: follow TWINS.
+  Otherwise copy it to ~/work<id>/, release statement_seems_false with the line
+  "certgen FALSE: ~/work<id>/<file> sha256 <first 16>"; the supervisor asks the desk for the opposite.
+  A FALSE line that names NO evidence file is not a proof: release `other` with the line.
+- `NO-GO` (exit 3): every generator that takes the shape gave up; release `other` with the line as
+  HANDBACK unless a lane below gives a hand method for this family.
+- `UNSUPPORTED` (exit 4): no generator takes this shape; work it with the lanes below.
+`--which` shows the route without running anything. Never edit a generated file; credits sit in a
+comment below the import.
+
 == WITNESS LANE ==
 A witness is an explicit circuit plus `decide +kernel` over the care points (~20 lines, e.g.
 merged L_meta_57364). Encode only the care points: a 12-gate, 21-point instance is a few thousand
-variables; if yours is megabytes, rethink it. Side-table and one-a-side rows: run gen_rep first
-(CERTIFICATE LANE); it builds witnesses too. Otherwise try a hand circuit (grouping rows or columns
+variables; if yours is megabytes, rethink it. Side-table, one-a-side and two-lit rows: run certgen
+first (CERTGEN FIRST); it builds witnesses too. Otherwise try a hand circuit (grouping rows or columns
 that share an OR) before any solver: L-meta-67232/65286/73107 fell to hand circuits in 5-10 min.
 Any search for a circuit at the bound s (SAT, annealing or other; for this unit or for its twin)
 starts in the SAME launch as its control at s+1 (solve --control does this) (your hand circuit's size, or one more than the
 bound). Once the control answers, the s search gets 3x the control's time, whatever the method;
 still silent, release: the row is almost surely one gate below its least size, and proving that
 earns nothing (L-meta-73473, L-meta-69908, L-meta-71683).
-TWO-LIT 6-POINT rows ("the two-lit function of the graph H on 6 points with mask M ... at most K
-gates"): ~/bin/two_lit_synth M K 16 > c.txt (seconds to ~2 min when a circuit exists), then
+TWO-LIT rows certgen leaves NO-GO (K above what gen_floor settles, ~8-9): ~/bin/two_lit_synth M K 16 > c.txt (seconds to ~2 min when a circuit exists), then
 two_lit_lean_emit c.txt --skeleton <skeleton> -o <file>. "exhaustive" = none exists (the row is
 false: twin certificate or release); "INCOMPLETE"/"PARTIAL" = no information. README:
 ~/opt/two_lit/README.md.
@@ -134,7 +152,8 @@ axioms only propext/Classical.choice/Quot.sound. The official check takes 2-3x o
 check finishes within ~6 min on node A or ~17 min on node B, whatever route or generator made the
 file; otherwise release `other` with the check time, labelled HANDBACK.
 Routes, with measured reach:
-- FLOOR rows, FIRST (gen_floor, installed 1 Dec): one-a-side "no AND/OR circuit of at most K gates" floors
+Every route below is what certgen runs for you (CERTGEN FIRST); the notes say what each reaches.
+- FLOOR rows (gen_floor F4): one-a-side "no AND/OR circuit of at most K gates" floors
   and false "at most K" rows (F1, merged L_meta_60461 engine: any K <= 9 on tables up to 8x8, almost every
   K = 10, K = 11 almost never); two-lit floors and rows with NOT, K <= 8, and one-a-side with NOT, K <= 7 on
   4x4 (F2, merged L_meta_61130 engine); and (F3, installed 1 Dec, engine of aenkod's merged L_meta_115566)
@@ -142,42 +161,25 @@ Routes, with measured reach:
   column": false rows and floors, K up to about 9 (1,700 states, ~1.5 min check), one-a-side with NOT
   where F2 stops, and two-lit rows one gate past F2 (K = 9). Side-six tables are out of its reach
   (K 13-14 would need 10^7-10^9 states): do not try them here.
-    timeout 900 ~/bin/gen_floor ~/pequalnp-proofs/.pnp/<unit>.json -o lean/PEqualNP/Outside/ --report
-  (from ~/pequalnp-proofs). Exit 0 GO on a FLOOR unit: it wrote L_<id>.lean; tools/pnp.sh check, then
-  ~/bin/pnp-push. Exit 0 GO on an "AT MOST K" row: the row is FALSE; it wrote the proof of the opposite as
-  .pnp/L_<id>_is_false.lean (evidence, NEVER a unit file: do not move it into the Lean tree, do not submit
-  it). Copy it to ~/work<id>/, release the row statement_seems_false, and put in OUTCOME and the release
-  line: "gen_floor GO K=<K>: ~/work<id>/L_<id>_is_false.lean sha256 <first 16>". The supervisor asks the
-  desk for the opposite unit; never ask yourself. Exit 2: the "at most K" statement looks TRUE and the
-  circuit is printed: for a floor unit release statement_seems_false with that line; for a row, build the
-  witness (WITNESS LANE, gen_rep). Exit 3 out of reach: try gen_rep below, else release `other` with the
-  last line as HANDBACK. Exit 4: not its shape, go on below. It answers within 5 minutes; F2 files take up
-  to ~5 min to check on node B, so the send rule below still decides. Credits are in a comment below the
-  import (L_meta_60461 Ming-Chih Kao; L_meta_10123 ptrdsh; L_meta_9181 ilovelisasu; L_meta_61130 Amad
-  Salmon; L_meta_115566 aenkod); never edit the file. For side-five rows run gen_floor BEFORE gen_rep: a
-  GO on a false row is the evidence; exit 2 (the row looks true) sends you to gen_rep for the witness.
+  A false row comes back FALSE with its evidence; a true two-lit row comes back GO with a witness written
+  from gen_floor's circuit. F2 files take up to ~5 min to check on node B, so the send rule still decides.
+  Credits: L_meta_60461 Ming-Chih Kao; L_meta_10123 ptrdsh; L_meta_9181 ilovelisasu; L_meta_61130 Amad
+  Salmon; L_meta_115566 aenkod.
 - SIDE-TABLE / ONE-A-SIDE rows ("Side-five/six table K ... right on one row and one column",
-  "One-a-side promise ..."), either side: run the generator FIRST.
-    timeout 900 ~/bin/gen_rep ~/pequalnp-proofs/.pnp/<unit>.json -o <file>.lean --report
-  Exit 0 GO: the file is written; tools/pnp.sh check, then ~/bin/pnp-push. 2 FALSE: the other side
-  is provable: run gen_rep on the twin (TWINS). 3 out of reach (a NOT-gate bound above 9 on 5x5 or
-  above 8 on 4x4, a 6x6 bound past slack 3, tables over 8x8, too heavy): release `other` with its last line as
-  HANDBACK. 4 unsupported shape (incl. extra conditions it cannot prove): work it by hand. AND/OR
+  "One-a-side promise ..."), either side (gen_rep R5, after gen_floor; side-six goes to gen_rep alone).
+  Out of reach: a NOT-gate bound above 9 on 5x5 or above 8 on 4x4, a 6x6 bound past slack 3, tables over
+  8x8 (128x128 candidate-family tables end NO-GO with a Python digit-limit error: that is fine). AND/OR
   bounds use the restriction + separating-pair route of our merged L-meta-68541, 64165 and 80517
   (engine of L_meta_25633 / L_meta_60461; RepInduced / RepReads helpers); AND/OR/NOT bounds use a
   second engine from L_meta_75642 (both Ming-Chih Kao), whose reach is set by the table, not the
-  true minimum: bounds up to 9 on 5x5 and 8 on 4x4. False witness rows answer in seconds. Keep the attribution header it emits, and never
+  true minimum: bounds up to 9 on 5x5 and 8 on 4x4. False witness rows answer in seconds. Never
   rewrite its split checks (PLift definitions) as theorems: they keep memory near 2.5 GB. It prints the slack; for the first
   slack-3 file we send, record the official check time in OUTCOME (one calibration point so far).
-- LIVE-SET ENGINE for "Can one NOT gate shorten edge detection" rows: use the GENERATOR (v4; v3
-  kept in ~/opt/certgen.pre-v4). For the unit U (it proves U itself if U is the positive
-  statement, else its twin, name = gap.twin_of):
-    timeout 900 ~/bin/gen_not1 ~/pequalnp-proofs/.pnp/<U>.json -o ~/work<id>/twin.lean --report
-  Its LAST line starts with GO or NO-GO and gives an estimated local check time (v5: GO up to ~400 s;
-  a NO-GO exits 3 and writes no file). On GO the send rule (check time, above) still decides. Its
-  "use theorem instead of def" warnings are expected; do not change them. Otherwise (NO-GO, timeout, or
-  the 16-gate cap) release `other` with its last line labelled HANDBACK; never anneal for a smaller
-  circuit. The desk is resting these pairs (#78189). On GO follow TWINS. Run one check at a time,
+- "ONE NOT GATE SAVES NOTHING on edges" rows (gen_not1 v5): it proves the unit itself if it is the
+  positive statement, else its twin (FALSE, evidence L_<twin>.lean = the twin's unit file: TWINS). GO up
+  to ~400 s estimated check; the send rule still decides. Its "use theorem instead of def" warnings are
+  expected; do not change them. NO-GO (timeout, the 16-gate cap): release `other`, never anneal for a
+  smaller circuit. Run one check at a time,
   nothing heavy alongside. An unexpected generator or check failure: release `other`, error excerpt labelled
   HANDBACK. Engine credits (keep the header it emits): L_meta_1673 (Trey Kind, PR 6929,
   Apache-2.0), L-meta-15028 (edmoreno), L_meta_32409 (koolkao), L_meta_53058 (NlkIas9),
@@ -195,20 +197,18 @@ on 2026-11-28 were already merged).
 == VALUE LANE ==
 A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit AND
 a proof that none with k-1 exists; where the desk has no computed size, your k IS the result
-(A-224). SEVEN OR EIGHT INPUTS ("The 7-input function with table ..."): run the generator FIRST,
-from ~/pequalnp-proofs: timeout 900 ~/bin/gen_val7 .pnp/<unit>.json -o lean/PEqualNP/Outside/ --report
-  Exit 0 GO names k and writes V_<id>__k<k>.lean: tools/pnp.sh value <unit> <k> (keeps that file),
-  tools/pnp.sh check, ~/bin/pnp-push; never edit the file. Exit 3 (out of reach, e.g. k > 13): release
-  `other` with its last line as HANDBACK. Exit 4 (not monotone or its NOT): release `other`. Do not
-  hand-search these rows. Engine credits are in a comment below the import (L_meta_1673, L_meta_34996,
+(A-224). SEVEN OR EIGHT INPUTS ("The 7-input function with table ..."): certgen FIRST (it runs
+gen_val7 E3): GO writes V_<id>__k<k>.lean; then tools/pnp.sh value <unit> <k> (keeps that file),
+  tools/pnp.sh check, ~/bin/pnp-push. NO-GO (e.g. k > 13) or UNSUPPORTED (not monotone or its NOT):
+  release `other` with the line as HANDBACK. Do not hand-search these rows. Engine credits are in a comment below the import (L_meta_1673, L_meta_34996,
   V_meta_76761; six-input root: L_meta_92207, L_meta_30723, L-meta-15028).
-  The same generator, same call, handles both "NOT gates save nothing" prove shapes: "Increasing
+  certgen, same call, also handles both "NOT gates save nothing" prove shapes: "Increasing
   seven-input function with table T: each fan-in-two AND/OR/NOT circuit for it has an AND/OR one no
   larger" and "Table N: for the monotone six-input f with table A * 2^32 + B: each AND/OR/NOT circuit of
   fan-in at most two has an AND/OR one no larger". On GO it writes L_<id>.lean (no value step), then
   check and pnp-push. A hard six-input row can take up to ~9 min before it answers: keep timeout 900 and
-  do not search alongside it. Exit 2 means it looks FALSE but is not proved: release `other` with its last
-  line. Exit 3 on a six-input row (least size 14, or a check too slow): release `other` with its last line.
+  do not search alongside it. NO-GO on a six-input row (least size 14, or a check too slow): release
+  `other` with the line.
 Up to six inputs the wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes of
 9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For k >= 8
 read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires over
@@ -247,7 +247,7 @@ https://data.pequalnp.com/head.json (files.map -> programs[].file -> nodes: stat
 Never wait inside a session for something you do not control: another account's PR or verdict, a desk
 grant or reservation, a twin's lease, the desk resuming. Bank it and finish:
 - write ~/work<id>/BANK, one item per line: the unit (and twin), what you are waiting for, the route that
-  would finish it once that happens (e.g. `gen_not1 on twin L-meta-122232`, `gen_floor .pnp/done/<id>.json`),
+  would finish it once that happens (e.g. `gen_not1 on twin L-meta-122232`, `certgen .pnp/done/<id>.json`),
   and where your files are;
 - write OUTCOME as usual, then release with the honest reason and a line starting `BANKED:`.
 The supervisor re-runs banked routes offline with the current generators and asks the desk when one
