@@ -34,9 +34,11 @@ unit and whether you can produce it.
    check right before the call. Twin LIVE: release yours statement_seems_false naming that PR.
 2. Earlier attempts. Peer notes in ~/peer/<node>/ (read-only, refreshed every 15 min, written by
    another copy of you) and this node's own ~/work<id>/OUTCOME: grep for the unit, twin and
-   family. If either node already released THIS unit, release within a few minutes with the same
-   reason, unless you have a genuinely different method or the advice has since changed the rule
-   that released it (e.g. a gen_not1 NO-GO on memory alone may be a GO under v4).
+   family. If either node already released THIS unit, release within 5 minutes with the same
+   reason and cite that OUTCOME. The only exception is a NEW TOOL: a generator installed after that
+   release (`ls -l --time-style=+%F ~/opt`; certgen first) or an advice rule that changed since. Your
+   own new encoding, seed set or annealer is not a new tool (L-meta-57754 was released three times,
+   ~1 h, each rebuilding the same 13-gate circuit and the same silent 12-gate search).
 3. Discussions (DISCUSSIONS): by unit id AND by family phrase.
 4. Completability: proceed only if one of these holds; otherwise release now with the reason:
    - a witness claim with a fast finder (WITNESS LANE);
@@ -128,11 +130,14 @@ merged L_meta_57364). Encode only the care points: a 12-gate, 21-point instance 
 variables; if yours is megabytes, rethink it. Side-table, one-a-side and two-lit rows: run certgen
 first (CERTGEN FIRST); it builds witnesses too. Otherwise try a hand circuit (grouping rows or columns
 that share an OR) before any solver: L-meta-67232/65286/73107 fell to hand circuits in 5-10 min.
-Any search for a circuit at the bound s (SAT, annealing or other; for this unit or for its twin)
-starts in the SAME launch as its control at s+1 (solve --control does this) (your hand circuit's size, or one more than the
-bound). Once the control answers, the s search gets 3x the control's time, whatever the method;
-still silent, release: the row is almost surely one gate below its least size, and proving that
-earns nothing (L-meta-73473, L-meta-69908, L-meta-71683).
+ONE BELOW THE BEST: if certgen says NO-GO and within ~5 minutes you hold a circuit of s+1 gates (hand,
+annealing or a quick solver run) but none of s, do NOT search at s: release `other` with the s+1 circuit
+and "one below the best found" in the line (BANK it if a generator might settle it later). These rows are
+almost always one gate below the least size; the search costs 20-35 min and has not paid once
+(L-meta-25467, 57754, 70105, 124665, L-clb-167, 109271 on 1 Dec; earlier L-meta-73473, 69908, 71683).
+Any other search for a circuit at the bound s (SAT, annealing or other; for this unit or its twin)
+starts in the SAME launch as its control at s+1 (solve --control does this). Once the control answers,
+the s search gets 3x the control's time, whatever the method; still silent, release.
 TWO-LIT rows certgen leaves NO-GO (K above what gen_floor settles, ~8-9): ~/bin/two_lit_synth M K 16 > c.txt (seconds to ~2 min when a circuit exists), then
 two_lit_lean_emit c.txt --skeleton <skeleton> -o <file>. "exhaustive" = none exists (the row is
 false: twin certificate or release); "INCOMPLETE"/"PARTIAL" = no information. README:
