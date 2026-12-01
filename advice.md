@@ -235,12 +235,24 @@ https://data.pequalnp.com/head.json (files.map -> programs[].file -> nodes: stat
     c. tools/pnp.sh next --another --proof-of <twin> (--another is required), copy your proof over
        the skeleton;
     d. tools/pnp.sh check <twin>, then ~/bin/pnp-push <twin>.
-  For a -not id use ~/bin/pnp-not.sh instead of tools/pnp.sh.
+  If c. is refused or the twin is held, reserved or has a live PR from someone else: BANK it (below),
+  never wait for it. -not ids are retired; refutations go through the supervisor and a desk reservation.
 - statement_seems_false only with (a) a validated exhaustive check (logs and sha256 on disk), (b) a
   twin proof on main or in an open PR (name it), or (c) a twin witness, which you then send.
   Anything weaker is `other`. A specific blocking lemma, smaller or more general than the unit
   itself: release missing_lemma and state the lemma exactly. If the blocker is the unit's own
   statement (e.g. its lower bound), release `other` with a HANDBACK.
+
+== BANK, DON'T WAIT ==
+Never wait inside a session for something you do not control: another account's PR or verdict, a desk
+grant or reservation, a twin's lease, the desk resuming. Bank it and finish:
+- write ~/work<id>/BANK, one item per line: the unit (and twin), what you are waiting for, the route that
+  would finish it once that happens (e.g. `gen_not1 on twin L-meta-122232`, `gen_floor .pnp/done/<id>.json`),
+  and where your files are;
+- write OUTCOME as usual, then release with the honest reason and a line starting `BANKED:`.
+The supervisor re-runs banked routes offline with the current generators and asks the desk when one
+pays (ended leases still count). After your own release or submit the wrapper gives you 5 MINUTES to
+write OUTCOME and notes, then stops the session and everything it left running (nohup included).
 
 == CUTS ==
 If the lease says reductions_open (or is a cut) and you can split the unit into 2-4 smaller
