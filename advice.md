@@ -137,7 +137,11 @@ Routes, with measured reach:
 - FLOOR rows, FIRST (gen_floor, installed 1 Dec): one-a-side "no AND/OR circuit of at most K gates" floors
   and false "at most K" rows (F1, merged L_meta_60461 engine: any K <= 9 on tables up to 8x8, almost every
   K = 10, K = 11 almost never); two-lit floors and rows with NOT, K <= 8, and one-a-side with NOT, K <= 7 on
-  4x4 (F2, merged L_meta_61130 engine).
+  4x4 (F2, merged L_meta_61130 engine); and (F3, installed 1 Dec, engine of aenkod's merged L_meta_115566)
+  SIDE-FIVE tables "an AND/OR/NOT (or AND/OR) circuit of at most K gates ... right on one row and one
+  column": false rows and floors, K up to about 9 (1,700 states, ~1.5 min check), one-a-side with NOT
+  where F2 stops, and two-lit rows one gate past F2 (K = 9). Side-six tables are out of its reach
+  (K 13-14 would need 10^7-10^9 states): do not try them here.
     timeout 900 ~/bin/gen_floor ~/pequalnp-proofs/.pnp/<unit>.json -o lean/PEqualNP/Outside/ --report
   (from ~/pequalnp-proofs). Exit 0 GO on a FLOOR unit: it wrote L_<id>.lean; tools/pnp.sh check, then
   ~/bin/pnp-push. Exit 0 GO on an "AT MOST K" row: the row is FALSE; it wrote the proof of the opposite as
@@ -150,7 +154,8 @@ Routes, with measured reach:
   last line as HANDBACK. Exit 4: not its shape, go on below. It answers within 5 minutes; F2 files take up
   to ~5 min to check on node B, so the send rule below still decides. Credits are in a comment below the
   import (L_meta_60461 Ming-Chih Kao; L_meta_10123 ptrdsh; L_meta_9181 ilovelisasu; L_meta_61130 Amad
-  Salmon); never edit the file.
+  Salmon; L_meta_115566 aenkod); never edit the file. For side-five rows run gen_floor BEFORE gen_rep: a
+  GO on a false row is the evidence; exit 2 (the row looks true) sends you to gen_rep for the witness.
 - SIDE-TABLE / ONE-A-SIDE rows ("Side-five/six table K ... right on one row and one column",
   "One-a-side promise ..."), either side: run the generator FIRST.
     timeout 900 ~/bin/gen_rep ~/pequalnp-proofs/.pnp/<unit>.json -o <file>.lean --report
