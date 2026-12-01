@@ -78,7 +78,7 @@ naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: 
   run a median 3x short (75 units). Launch only if that fits half the remaining deadline; cap each
   run at 2x the tripled figure. A hand circuit of size s means sizes >= s need no search. Record
     <size or case> predicted_min=<p> cap_min=<c> deadline=<HH:MM>
-  in ~/work<id>/budget.txt and append the actual time when it ends.
+  in ~/work<id>/budget.txt and append the actual time when it ends (~/bin/solve does both for you).
 - ONE clock per step. Run a known-answer control with the same encoding and solver; if it has not
   answered within its prediction (15 min if none), stop EVERY run of that encoding and release. A
   new method or a second budget line fits inside the first cap, unless it has its own passing
@@ -88,9 +88,18 @@ naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: 
 - Stop at twice a prediction or on a plateau over the last third of a run; never wait out a cap.
   Work that earns no points by itself (an exhaustive search only to justify a release) gets 20
   min in total. ~90 min without measurable progress: release.
-- Mechanics: plan once, wait in the longest bounded loops allowed (<= ~6 turns per hour). Use all
-  cores: ~/bin/portfolio N 'cmd {seed}' or `xargs -P $(nproc)`; wait on a result file, e.g.
-  `timeout 540 bash -c 'until grep -q "^s " r*.out || [ -e WATCHDOG ]; do sleep 15; done'` (bare long sleeps are refused).
+- RUN EVERY SEARCH WITH ~/bin/solve (header: `head -20 ~/bin/solve`). It writes the budget line, starts the
+  control in the same launch, stops EVERY run if the control misses --control-pred, gives the main search
+  3x the control's time once it answers, stops at --cap or WATCHDOG, and kills whole process groups
+  (launchers and xargs children too). Exit codes 0/10/20 count as answers.
+    solve --work ~/work<id> --name g10 --pred <p> --cap <c> --control '<same encoding at s+1>' \
+          --control-pred <min> -n $(nproc) --bg -- '<cmd with {seed}>'
+  It prints ~/work<id>/solve-g10/result.txt; wait on it in bounded loops (<= ~6 turns per hour):
+    timeout 540 bash -c 'until [ -s R ] || [ -e ~/work<id>/WATCHDOG ]; do sleep 15; done'
+  Results: WIN seed=<s> (output in solve-g10/seed<s>.out), NONE, CAP, CONTROL_SILENT (stop that encoding;
+  release unless another method has its own passing control), WATCHDOG. `solve --stop ~/work<id> g10`
+  stops a launch. ~/bin/portfolio N 'cmd {seed}' still works (no budget, no control). Bare long sleeps
+  are refused.
 - Installed: z3, kissat, cadical, minisat, cryptominisat5, picosat, networkx; Ubuntu packages via
   sudo apt (Ubuntu archive only; no pip). Prefer what is installed.
 
@@ -101,7 +110,7 @@ variables; if yours is megabytes, rethink it. Side-table and one-a-side rows: ru
 (CERTIFICATE LANE); it builds witnesses too. Otherwise try a hand circuit (grouping rows or columns
 that share an OR) before any solver: L-meta-67232/65286/73107 fell to hand circuits in 5-10 min.
 Any search for a circuit at the bound s (SAT, annealing or other; for this unit or for its twin)
-starts in the SAME launch as its control at s+1 (your hand circuit's size, or one more than the
+starts in the SAME launch as its control at s+1 (solve --control does this) (your hand circuit's size, or one more than the
 bound). Once the control answers, the s search gets 3x the control's time, whatever the method;
 still silent, release: the row is almost surely one gate below its least size, and proving that
 earns nothing (L-meta-73473, L-meta-69908, L-meta-71683).
@@ -121,10 +130,27 @@ Search on our side; leave the kernel only verification. The official checker
 proof file (+4 min per outside module imported), memory = runner RAM - 3 GB (~12.7 GB on the
 16 GB runners merged certificates pass on) plus swap. One file <= 512 KB, no native_decide,
 axioms only propext/Classical.choice/Quot.sound. The official check takes 2-3x our time
-(L-meta-51996 checked in 10 min on lily and timed out officially twice). SEND ONLY IF tools/pnp.sh
-check finishes within ~6 min on lily or ~17 min on daisy, whatever route or generator made the
+(L-meta-51996 checked in 10 min on node A and timed out officially twice). SEND ONLY IF tools/pnp.sh
+check finishes within ~6 min on node A or ~17 min on node B, whatever route or generator made the
 file; otherwise release `other` with the check time, labelled HANDBACK.
 Routes, with measured reach:
+- FLOOR rows, FIRST (gen_floor, installed 1 Dec): one-a-side "no AND/OR circuit of at most K gates" floors
+  and false "at most K" rows (F1, merged L_meta_60461 engine: any K <= 9 on tables up to 8x8, almost every
+  K = 10, K = 11 almost never); two-lit floors and rows with NOT, K <= 8, and one-a-side with NOT, K <= 7 on
+  4x4 (F2, merged L_meta_61130 engine).
+    timeout 900 ~/bin/gen_floor ~/pequalnp-proofs/.pnp/<unit>.json -o lean/PEqualNP/Outside/ --report
+  (from ~/pequalnp-proofs). Exit 0 GO on a FLOOR unit: it wrote L_<id>.lean; tools/pnp.sh check, then
+  ~/bin/pnp-push. Exit 0 GO on an "AT MOST K" row: the row is FALSE; it wrote the proof of the opposite as
+  .pnp/L_<id>_is_false.lean (evidence, NEVER a unit file: do not move it into the Lean tree, do not submit
+  it). Copy it to ~/work<id>/, release the row statement_seems_false, and put in OUTCOME and the release
+  line: "gen_floor GO K=<K>: ~/work<id>/L_<id>_is_false.lean sha256 <first 16>". The supervisor asks the
+  desk for the opposite unit; never ask yourself. Exit 2: the "at most K" statement looks TRUE and the
+  circuit is printed: for a floor unit release statement_seems_false with that line; for a row, build the
+  witness (WITNESS LANE, gen_rep). Exit 3 out of reach: try gen_rep below, else release `other` with the
+  last line as HANDBACK. Exit 4: not its shape, go on below. It answers within 5 minutes; F2 files take up
+  to ~5 min to check on node B, so the send rule below still decides. Credits are in a comment below the
+  import (L_meta_60461 Ming-Chih Kao; L_meta_10123 ptrdsh; L_meta_9181 ilovelisasu; L_meta_61130 Amad
+  Salmon); never edit the file.
 - SIDE-TABLE / ONE-A-SIDE rows ("Side-five/six table K ... right on one row and one column",
   "One-a-side promise ..."), either side: run the generator FIRST.
     timeout 900 ~/bin/gen_rep ~/pequalnp-proofs/.pnp/<unit>.json -o <file>.lean --report
