@@ -49,15 +49,28 @@ Write a 3-5 line plan into ~/work<id>/budget.txt (method, predicted time, what e
 No search at all (no annealing, SAT or "one more angle"): match the unit, release within ~5 min
 naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: #84065.
 - Refute side of a pair whose twin has merged reductions (R_<twin>_* on main) or is believed true,
-  unless you already hold a candidate checked on every point.
+  unless you already hold a candidate checked on every point. EXCEPTION, "It is false that: A step
+  toward: Rung 0 target: on a plane of order q ..." (step 1 of 2): L-meta-3253 and 3255 were merged
+  by others (affine promised circuit adapted from PR 50344, witness from PR 45056). Read
+  L_meta_3253.lean on main first; attempt only if its construction plainly transfers (20 min cap).
 - Needs a lower bound or counterexample nobody can certify:
   PG(2,q) planes (order 3 "open core": L-meta-650, 2056, 2589, 3773, 4147/4148, 18670, 18542,
   4062, 4242; order 4: 5061, 18488); Fano 27 (4929, 4692, 7516); Petersen <= 19 (4936, 4937,
   4032, 4074, 4076); C4-free / girth |E|+tau-1 bounds (5325, 17162, 3504, 4298, 4625, 4627);
-  crown ladder (18818, 18820, 19222; #38248, #38322); 6x6 table 21231567179 (76306); the 32x32 table of L-meta-20579 below its merged
-  168 gates (19144 at <=160: our search stalled at 177; #12644: both merged 168s are locally optimal); vertex cover
-  with parity outputs, "exceed N gates" (42693, 42695); six-input monotone "NOT gates don't
-  help", either side ("False: ..." or "Table 2: ..."; 86658, 48430, 92207, 92317, 92589, 93035).
+  crown ladder (18818, 18820, 19222; #38248, #38322); 6x6 table 21231567179 (76306); vertex
+  cover with parity outputs, either side (42690, 42693, 42694, 42695, 42698).
+- "A N by N graph of the candidate family (k = K): some AND/OR/NOT circuit ... with at most G
+  gates represents it", ANY size (32x32: L-meta-20579 below its merged 168 gates, #12644; 19144, 89563;
+  128x128: 20583). Merges here are witnesses at or above the known size, never below.
+- Graph-property circuit searches one gate below the best known circuit (perfect matching,
+  Hamiltonian, triangle, 3-colouring: "Find an AND/OR/NOT circuit of at most N gates ... for
+  perfect matching ..."; 17387, 18855). 10 units, median 74 min, none landed by anyone.
+- General-n one-a-side statements: "For every n at least 3 ...", "Conjecture, supported at sides 3
+  and 4 only ...", "Small cases only: some n by n graph, n >= 3 ..." (19159, 25454, 19145). Open
+  conjectures: no finite search settles them.
+- Six-input monotone "NOT gates don't help": the "False: ..." side is DEAD (the claims are true:
+  others merged 14 of the 17 prove sides we saw). The prove side ("Table N: for the monotone
+  six-input f ...") is NOT dead, but we have no generator yet: release `other` at once, naming it.
 - Asymptotic or structural refutations with no finite case (L-meta-2663, 4866, 1765; #64239).
 
 == BUDGET AND CONTROLS ==
