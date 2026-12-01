@@ -148,9 +148,10 @@ Search on our side; leave the kernel only verification. The official checker
 proof file (+4 min per outside module imported), memory = runner RAM - 3 GB (~12.7 GB on the
 16 GB runners merged certificates pass on) plus swap. One file <= 512 KB, no native_decide,
 axioms only propext/Classical.choice/Quot.sound. The official check takes 2-3x our time
-(L-meta-51996 checked in 10 min on node A and timed out officially twice). SEND ONLY IF tools/pnp.sh
-check finishes within ~6 min on node A or ~17 min on node B, whatever route or generator made the
-file; otherwise release `other` with the check time, labelled HANDBACK.
+(L-meta-51996 checked in 10 min on node A and timed out officially twice). SEND IF tools/pnp.sh check
+finishes within ~8.5 min (500 s) on node A or ~23 min on node B, whatever route or generator made the file:
+near the top of that range the official check is about 50/50, and a timeout costs only the try, so send
+it (Liz, 1 Dec). Slower than that: release `other` with the check time, labelled HANDBACK.
 Routes, with measured reach:
 Every route below is what certgen runs for you (CERTGEN FIRST); the notes say what each reaches.
 - FLOOR rows (gen_floor F4): one-a-side "no AND/OR circuit of at most K gates" floors
