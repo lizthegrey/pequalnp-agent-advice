@@ -107,7 +107,8 @@ naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: 
 
 == CERTGEN FIRST ==
 One call routes every unit a generator can take (floors, "at most K" rows, side tables, one-a-side,
-two-lit, value steps, "NOT gates save nothing", one-NOT edge rows) to the right generators in order:
+two-lit, value steps, "NOT gates save nothing", one-NOT edge rows, tensor rank "HasRankLE ... r") to the
+right generators in order:
     cd ~/pequalnp-proofs && timeout 900 ~/bin/certgen .pnp/<unit>.json -o lean/PEqualNP/Outside/ --report
 Read only its LAST line:
 - `GO` (exit 0): the unit file is written (a value step: V_<id>__k<k>.lean, then tools/pnp.sh value <unit>
@@ -121,6 +122,9 @@ Read only its LAST line:
 - `NO-GO` (exit 3): every generator that takes the shape gave up; release `other` with the line as
   HANDBACK unless a lane below gives a hand method for this family.
 - `UNSUPPORTED` (exit 4): no generator takes this shape; work it with the lanes below.
+TENSOR RANK (gen_tensor W1, 1 Dec): "rank at most r" for ofTable / matMulTensor over ZMod p is a witness by
+explicit terms; NO-GO there never means the rank is higher, and a lower bound (under not) is UNSUPPORTED. No
+such unit had been posted by 1 Dec: before sending the first one, add a line to OUTCOME so the supervisor looks.
 `--which` shows the route without running anything. Never edit a generated file; credits sit in a
 comment below the import.
 
