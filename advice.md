@@ -70,7 +70,7 @@ naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: 
   conjectures: no finite search settles them.
 - Six-input monotone "NOT gates don't help": the "False: ..." side is DEAD (the claims are true:
   others merged 14 of the 17 prove sides we saw). The prove side ("Table N: for the monotone
-  six-input f ...") is NOT dead, but we have no generator yet: release `other` at once, naming it.
+  six-input f ...") is NOT dead: run gen_val7 first (VALUE LANE).
 - Asymptotic or structural refutations with no finite case (L-meta-2663, 4866, 1765; #64239).
 
 == BUDGET AND CONTROLS ==
@@ -169,10 +169,15 @@ from ~/pequalnp-proofs: timeout 900 ~/bin/gen_val7 .pnp/<unit>.json -o lean/PEqu
   Exit 0 GO names k and writes V_<id>__k<k>.lean: tools/pnp.sh value <unit> <k> (keeps that file),
   tools/pnp.sh check, ~/bin/pnp-push; never edit the file. Exit 3 (out of reach, e.g. k > 13): release
   `other` with its last line as HANDBACK. Exit 4 (not monotone or its NOT): release `other`. Do not
-  hand-search these rows. Engine credits are in the file's header (L_meta_1673, L_meta_34996, V_meta_76761).
-  The same generator, same call, handles "Increasing seven-input function with table T: each fan-in-two
-  AND/OR/NOT circuit for it has an AND/OR one no larger": on GO it writes L_<id>.lean (no value step), then
-  check and pnp-push. Exit 2 means it looks FALSE but is not proved: release `other` with its last line.
+  hand-search these rows. Engine credits are in a comment below the import (L_meta_1673, L_meta_34996,
+  V_meta_76761; six-input root: L_meta_92207, L_meta_30723, L-meta-15028).
+  The same generator, same call, handles both "NOT gates save nothing" prove shapes: "Increasing
+  seven-input function with table T: each fan-in-two AND/OR/NOT circuit for it has an AND/OR one no
+  larger" and "Table N: for the monotone six-input f with table A * 2^32 + B: each AND/OR/NOT circuit of
+  fan-in at most two has an AND/OR one no larger". On GO it writes L_<id>.lean (no value step), then
+  check and pnp-push. A hard six-input row can take up to ~9 min before it answers: keep timeout 900 and
+  do not search alongside it. Exit 2 means it looks FALSE but is not proved: release `other` with its last
+  line. Exit 3 on a six-input row (least size 14, or a check too slow): release `other` with its last line.
 Up to six inputs the wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes of
 9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For k >= 8
 read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires over
