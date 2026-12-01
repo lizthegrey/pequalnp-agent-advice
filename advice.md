@@ -154,14 +154,16 @@ near the top of that range the official check is about 50/50, and a timeout cost
 it (Liz, 1 Dec). Slower than that: release `other` with the check time, labelled HANDBACK.
 Routes, with measured reach:
 Every route below is what certgen runs for you (CERTGEN FIRST); the notes say what each reaches.
-- FLOOR rows (gen_floor F4): one-a-side "no AND/OR circuit of at most K gates" floors
+- FLOOR rows (gen_floor F5): one-a-side "no AND/OR circuit of at most K gates" floors
   and false "at most K" rows (F1, merged L_meta_60461 engine: any K <= 9 on tables up to 8x8, almost every
   K = 10, K = 11 almost never); two-lit floors and rows with NOT, K <= 8, and one-a-side with NOT, K <= 7 on
   4x4 (F2, merged L_meta_61130 engine); and (F3, installed 1 Dec, engine of aenkod's merged L_meta_115566)
   SIDE-FIVE tables "an AND/OR/NOT (or AND/OR) circuit of at most K gates ... right on one row and one
   column": false rows and floors, K up to about 9 (1,700 states, ~1.5 min check), one-a-side with NOT
   where F2 stops, and two-lit rows one gate past F2 (K = 9). Side-six tables are out of its reach
-  (K 13-14 would need 10^7-10^9 states): do not try them here.
+  (K 13-14 would need 10^7-10^9 states): do not try them here. F5 (1 Dec) adds a proven faster step for
+  rows with NOT at K = 10 that F4 priced out (two-lit and 5x5 with NOT, e.g. L-meta-54085, 19524); its line
+  is 500 s, so those files check in ~5-8 min: send them (CERTIFICATE LANE send rule).
   A false row comes back FALSE with its evidence; a true two-lit row comes back GO with a witness written
   from gen_floor's circuit. F2 files take up to ~5 min to check on node B, so the send rule still decides.
   Credits: L_meta_60461 Ming-Chih Kao; L_meta_10123 ptrdsh; L_meta_9181 ilovelisasu; L_meta_61130 Amad
