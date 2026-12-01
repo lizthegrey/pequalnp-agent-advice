@@ -54,7 +54,8 @@ naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: 
   PG(2,q) planes (order 3 "open core": L-meta-650, 2056, 2589, 3773, 4147/4148, 18670, 18542,
   4062, 4242; order 4: 5061, 18488); Fano 27 (4929, 4692, 7516); Petersen <= 19 (4936, 4937,
   4032, 4074, 4076); C4-free / girth |E|+tau-1 bounds (5325, 17162, 3504, 4298, 4625, 4627);
-  crown ladder (18818, 18820, 19222; #38248, #38322); 6x6 table 21231567179 (76306); vertex cover
+  crown ladder (18818, 18820, 19222; #38248, #38322); 6x6 table 21231567179 (76306); the 32x32 table of L-meta-20579 below its merged
+  168 gates (19144 at <=160: our search stalled at 177; #12644: both merged 168s are locally optimal); vertex cover
   with parity outputs, "exceed N gates" (42693, 42695); six-input monotone "NOT gates don't
   help", either side ("False: ..." or "Table 2: ..."; 86658, 48430, 92207, 92317, 92589, 93035).
 - Asymptotic or structural refutations with no finite case (L-meta-2663, 4866, 1765; #64239).
