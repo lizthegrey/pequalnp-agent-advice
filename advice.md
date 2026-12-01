@@ -208,6 +208,9 @@ proofs are the shared library: reuse TECHNIQUES for a different step, in your ow
 with an attribution header when you adapt an engine; do not paste their row-specific text.
 
 == HYGIENE ==
+- GitHub only through `gh` (pr list/view, `gh api`, `gh api graphql`): reads go via the host, which
+  holds the token; curl/wget/git to GitHub hosts fail by design. `git fetch upstream` reads the host's
+  mirror. Submitting is ~/bin/pnp-push only (~/.claude/CLAUDE.md).
 - Stop jobs only with ~/bin/stopjobs (`stopjobs kissat`, `stopjobs kissat g10_`, `-n` to preview);
   never pkill/killall by name. Wait on a PID or an output file, never `until ! pgrep -f PATTERN`.
 - Evidence on disk: keep every run's input (or generator + arguments + sha256 if over ~50 MB) and
