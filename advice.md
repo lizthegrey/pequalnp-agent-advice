@@ -182,12 +182,13 @@ gen_val7 E3): GO writes V_<id>__k<k>.lean; then tools/pnp.sh value <unit> <k> (k
   do not search alongside it. NO-GO on a six-input row (least size 14, or a check too slow): release
   `other` with the line.
 SIDE TABLES ("Six-by-six table T [on one active row and one active column] needs exactly ...", "On one
-  active row and one active column, table T needs exactly ..."): the wrapper has already run gen_value and
-  starts a session only on GO. certgen FIRST (it runs gen_value Q1): GO writes V_<id>__k<k>.lean and its
-  line ends with the next command, tools/pnp.sh value <unit> <k> (keeps that file); then tools/pnp.sh check
-  and ~/bin/pnp-push; the send rule decides. Its floor engine is aenkod's live-set engine (L_meta_115566),
-  credited in the file. Do not hand-search or hand-edit these files: NO-GO means release `other` with the
-  line as HANDBACK.
+  active row and one active column, table T needs exactly ..."): the wrapper has already run the generator
+  (gen_mono for 6x6 AND/OR tables with no NOT, gen_value for the rest) and starts a session only on GO.
+  certgen FIRST (it routes to the same generator): GO writes V_<id>__k<k>.lean and its line ends with the
+  next command, tools/pnp.sh value <unit> <k> (keeps that file); then tools/pnp.sh check and ~/bin/pnp-push;
+  the send rule decides. gen_mono files take 1-4 GB and up to ~3 min to check: run nothing heavy alongside.
+  Engine credits sit in a comment below the import. Do not hand-search or hand-edit these files: NO-GO means
+  release `other` with the line as HANDBACK.
 OTHER VALUE STEPS (up to six inputs, not side tables): certgen FIRST, as above. NO-GO or UNSUPPORTED: release
   `other` with the line as HANDBACK. Do not hand-search for k: no hand-built value file has paid since the
   generators arrived.
