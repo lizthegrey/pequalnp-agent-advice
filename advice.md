@@ -221,6 +221,13 @@ gen_val7 E3): GO writes V_<id>__k<k>.lean; then tools/pnp.sh value <unit> <k> (k
   check and pnp-push. A hard six-input row can take up to ~9 min before it answers: keep timeout 900 and
   do not search alongside it. NO-GO on a six-input row (least size 14, or a check too slow): release
   `other` with the line.
+SIDE TABLES ("Six-by-six table T [on one active row and one active column] needs exactly ...", "On one
+  active row and one active column, table T needs exactly ..."): the wrapper has already run gen_value and
+  starts a session only on GO. certgen FIRST (it runs gen_value Q1): GO writes V_<id>__k<k>.lean and its
+  line ends with the next command, tools/pnp.sh value <unit> <k> (keeps that file); then tools/pnp.sh check
+  and ~/bin/pnp-push; the send rule decides. Its floor engine is aenkod's live-set engine (L_meta_115566),
+  credited in the file. Do not hand-search or hand-edit these files: NO-GO means release `other` with the
+  line as HANDBACK.
 Up to six inputs the wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes of
 9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For k >= 8
 read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires over
