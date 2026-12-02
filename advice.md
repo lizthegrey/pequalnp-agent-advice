@@ -32,7 +32,8 @@ unit and whether you can produce it.
    SETTLED or a 410 with withdrawn: true. (L-meta-73107 was lost by releasing a checked proof.)
    A UNIT YOU CHOOSE (next --another --proof-of, usually a twin): only with no LIVE PR; re-run this
    check right before the call. Twin LIVE: release yours statement_seems_false naming that PR.
-2. Earlier attempts. Peer notes in ~/peer/<node>/ (read-only, refreshed every 15 min, written by
+2. Earlier attempts (the wrapper already releases units THIS node released before, unless a tool is newer).
+   Peer notes in ~/peer/<node>/ (read-only, refreshed every 15 min, written by
    another copy of you) and this node's own ~/work<id>/OUTCOME: grep for the unit, twin and
    family. If either node already released THIS unit, release within 5 minutes with the same
    reason and cite that OUTCOME. The only exception is a NEW TOOL: a generator installed after that
@@ -47,32 +48,22 @@ unit and whether you can produce it.
 Write a 3-5 line plan into ~/work<id>/budget.txt (method, predicted time, what each result means).
 
 == DEAD FAMILIES ==
-No search at all (no annealing, SAT or "one more angle"): match the unit, release within ~5 min
-naming the family, `other` (missing_lemma only for a narrower lemma). Evidence: #84065.
-- Refute side of a pair whose twin has merged reductions (R_<twin>_* on main) or is believed true,
-  unless you already hold a candidate checked on every point. EXCEPTION, "It is false that: A step
-  toward: Rung 0 target: on a plane of order q ..." (step 1 of 2): L-meta-3253 and 3255 were merged
-  by others (affine promised circuit adapted from PR 50344, witness from PR 45056). Read
-  L_meta_3253.lean on main first; attempt only if its construction plainly transfers (20 min cap).
-- Needs a lower bound or counterexample nobody can certify:
-  PG(2,q) planes (order 3 "open core": L-meta-650, 2056, 2589, 3773, 4147/4148, 18670, 18542,
-  4062, 4242; order 4: 5061, 18488); Fano 27 (4929, 4692, 7516); Petersen <= 19 (4936, 4937,
-  4032, 4074, 4076); C4-free / girth |E|+tau-1 bounds (5325, 17162, 3504, 4298, 4625, 4627);
-  crown ladder (18818, 18820, 19222; #38248, #38322); 6x6 table 21231567179 (76306); vertex
-  cover with parity outputs, either side (42690, 42693, 42694, 42695, 42698).
-- "A N by N graph of the candidate family (k = K): some AND/OR/NOT circuit ... with at most G
-  gates represents it", ANY size (32x32: L-meta-20579 below its merged 168 gates, #12644; 19144, 89563;
-  128x128: 20583). Merges here are witnesses at or above the known size, never below.
-- Graph-property circuit searches one gate below the best known circuit (perfect matching,
-  Hamiltonian, triangle, 3-colouring: "Find an AND/OR/NOT circuit of at most N gates ... for
-  perfect matching ..."; 17387, 18855). 10 units, median 74 min, none landed by anyone.
-- General-n one-a-side statements: "For every n at least 3 ...", "Conjecture, supported at sides 3
-  and 4 only ...", "Small cases only: some n by n graph, n >= 3 ..." (19159, 25454, 19145). Open
-  conjectures: no finite search settles them.
-- Six-input monotone "NOT gates don't help": the "False: ..." side is DEAD (the claims are true:
-  others merged 14 of the 17 prove sides we saw). The prove side ("Table N: for the monotone
-  six-input f ...") is NOT dead: run certgen first (CERTGEN FIRST).
-- Asymptotic or structural refutations with no finite case (L-meta-2663, 4866, 1765; #64239).
+The wrapper releases the known dead ids and title shapes before any session (pre-screen, 2 Dec). If one
+reaches you anyway: no search at all (no annealing, SAT or "one more angle"); release within ~5 min naming
+the family, `other` (missing_lemma only for a narrower lemma). Evidence: #84065.
+- Refute side of a pair whose twin is merged, checked, has a live PR, or is believed true (one-NOT edge rows
+  above all), unless you already hold a candidate checked on every point. EXCEPTION, "It is false that: A step
+  toward: Rung 0 target: on a plane of order q ..." (step 1 of 2): L-meta-3253 and 3255 were merged by others.
+  Read L_meta_3253.lean on main first; attempt only if its construction plainly transfers (20 min cap).
+- Lower bounds or counterexamples nobody can certify: projective planes PG(2,q), Fano, Petersen, C4-free and
+  girth bounds, the crown ladder, vertex cover with parity outputs (either side), side-six table 21231567179.
+- "A N by N graph of the candidate family": merges are witnesses at or above the known size, never below.
+- Graph-property searches one gate below the best known circuit (perfect matching, Hamiltonian, triangle,
+  3-colouring): none landed by anyone.
+- General-n statements and open conjectures ("For every n at least 3", "Conjecture, supported at sides 3 and
+  4 only", "Small cases only: some n by n graph"): no finite search settles them.
+- Six-input monotone "False: ..." side (the claims are true). The prove side is NOT dead: CERTGEN FIRST.
+- Asymptotic or structural refutations with no finite case.
 
 == BUDGET AND CONTROLS ==
 - Predict from growth on the two or three smallest sizes, then TRIPLE it: our first predictions
@@ -160,48 +151,18 @@ axioms only propext/Classical.choice/Quot.sound. The official check takes 2-3x o
 finishes within ~8.5 min (500 s) on lily or ~23 min on daisy, whatever route or generator made the file:
 near the top of that range the official check is about 50/50, and a timeout costs only the try, so send
 it (Liz, 1 Dec). Slower than that: release `other` with the check time, labelled HANDBACK.
-Routes, with measured reach:
-Every route below is what certgen runs for you (CERTGEN FIRST); the notes say what each reaches.
-- FLOOR rows (gen_floor F5): one-a-side "no AND/OR circuit of at most K gates" floors
-  and false "at most K" rows (F1, merged L_meta_60461 engine: any K <= 9 on tables up to 8x8, almost every
-  K = 10, K = 11 almost never); two-lit floors and rows with NOT, K <= 8, and one-a-side with NOT, K <= 7 on
-  4x4 (F2, merged L_meta_61130 engine); and (F3, installed 1 Dec, engine of aenkod's merged L_meta_115566)
-  SIDE-FIVE tables "an AND/OR/NOT (or AND/OR) circuit of at most K gates ... right on one row and one
-  column": false rows and floors, K up to about 9 (1,700 states, ~1.5 min check), one-a-side with NOT
-  where F2 stops, and two-lit rows one gate past F2 (K = 9). Side-six tables are out of its reach
-  (K 13-14 would need 10^7-10^9 states): do not try them here. F5 (1 Dec) adds a proven faster step for
-  rows with NOT at K = 10 that F4 priced out (two-lit and 5x5 with NOT, e.g. L-meta-54085, 19524); its line
-  is 500 s, so those files check in ~5-8 min: send them (CERTIFICATE LANE send rule).
-  A false row comes back FALSE with its evidence; a true two-lit row comes back GO with a witness written
-  from gen_floor's circuit. F2 files take up to ~5 min to check on daisy, so the send rule still decides.
-  Credits: L_meta_60461 Ming-Chih Kao; L_meta_10123 ptrdsh; L_meta_9181 ilovelisasu; L_meta_61130 Amad
-  Salmon; L_meta_115566 aenkod.
-- SIDE-TABLE / ONE-A-SIDE rows ("Side-five/six table K ... right on one row and one column",
-  "One-a-side promise ..."), either side (gen_rep R5, after gen_floor; side-six goes to gen_rep alone).
-  Out of reach: a NOT-gate bound above 9 on 5x5 or above 8 on 4x4, a 6x6 bound past slack 3, tables over
-  8x8 (128x128 candidate-family tables end NO-GO with a Python digit-limit error: that is fine). AND/OR
-  bounds use the restriction + separating-pair route of our merged L-meta-68541, 64165 and 80517
-  (engine of L_meta_25633 / L_meta_60461; RepInduced / RepReads helpers); AND/OR/NOT bounds use a
-  second engine from L_meta_75642 (both Ming-Chih Kao), whose reach is set by the table, not the
-  true minimum: bounds up to 9 on 5x5 and 8 on 4x4. False witness rows answer in seconds. Never
-  rewrite its split checks (PLift definitions) as theorems: they keep memory near 2.5 GB. It prints the slack; for the first
-  slack-3 file we send, record the official check time in OUTCOME (one calibration point so far).
-- "ONE NOT GATE SAVES NOTHING on edges" rows (gen_not1 v5): it proves the unit itself if it is the
-  positive statement, else its twin (FALSE, evidence L_<twin>.lean = the twin's unit file: TWINS). GO up
-  to ~400 s estimated check; the send rule still decides. Its "use theorem instead of def" warnings are
-  expected; do not change them. NO-GO (timeout, the 16-gate cap): release `other`, never anneal for a
-  smaller circuit. Run one check at a time,
-  nothing heavy alongside. An unexpected generator or check failure: release `other`, error excerpt labelled
-  HANDBACK. Engine credits (keep the header it emits): L_meta_1673 (Trey Kind, PR 6929,
-  Apache-2.0), L-meta-15028 (edmoreno), L_meta_32409 (koolkao), L_meta_53058 (NlkIas9),
-  L_meta_53108 (Dekelsb).
-- LIVE-WIRE with a dead-set table: merged L_meta_6343 / L_meta_20636; 10-gate 4x6 refutations
-  fit with 124-193 entries (742-997 s, 5.4-5.7 GB, #60646); 600+ entries do not fit.
-- LRAT: lean/PEqualNP/Library/LRAT/ (279+ merged uses); generators notes/data/lrat-link/mkrow.py
-  (AND/OR) and gennot.py (AND/OR/NOT); needs gap.imports to allow Library.LRAT.*; reaches ~5-6
-  gates on 4x4 within 512 KB. Estimate the size from a smaller case first.
-- SMALL EXHAUSTIVE CASES directly: wires as truth tables over the care points (BitVec/Nat masks),
-  symmetry reduction, cases by decide/simp/omega (merged L_meta_13231, L_meta_13957).
+Routes (certgen runs every one of them: CERTGEN FIRST; never run them by hand or edit their files):
+- gen_floor: AND/OR floors and false "at most K" rows to K ~10 on tables up to 8x8; rows with NOT to K
+  ~8-10; side-five tables to K ~9. Side-six tables are out of its reach.
+- gen_rep: side-table and one-a-side rows, either side; AND/OR/NOT bounds to 9 on 5x5 and 8 on 4x4, 6x6 to
+  slack 3. It prints the slack: for the first slack-3 file we send, record the official check time in OUTCOME.
+- gen_not1, "one NOT gate saves nothing on edges": proves the positive statement, or the twin (FALSE, evidence
+  L_<twin>.lean = the twin's unit file: TWINS). Its "use theorem instead of def" warnings are expected. NO-GO:
+  release `other`, never anneal for a smaller circuit. One check at a time, nothing heavy alongside.
+- An unexpected generator or check failure: release `other`, error excerpt labelled HANDBACK.
+Hand routes (LRAT, live-wire tables, small exhaustive cases) have not paid since the generators arrived: use
+one only for a shape certgen calls UNSUPPORTED, sized from a smaller case first, inside BUDGET AND CONTROLS.
+
 Before writing any general lemma, grep lean/PEqualNP/**/Helpers/ for it (three lemmas we proved
 on 2026-11-28 were already merged).
 
@@ -227,18 +188,9 @@ SIDE TABLES ("Six-by-six table T [on one active row and one active column] needs
   and ~/bin/pnp-push; the send rule decides. Its floor engine is aenkod's live-set engine (L_meta_115566),
   credited in the file. Do not hand-search or hand-edit these files: NO-GO means release `other` with the
   line as HANDBACK.
-Up to six inputs the wrapper starts sessions up to value_max 10 on five inputs and 8 on six: exact sizes of
-9-10 on five inputs have landed (A-228; the costly ones are mostly Hamiltonian pieces). For k >= 8
-read V_meta_71275__k10.lean first (devtrf, PR #76008: a live-set search with signed wires over
-LinkN2, 154 KB) and adapt its engine with an attribution header; for smaller k read a merged
-V_meta_*__k<k>.lean of the same input count and similar k and follow its method. Find k by exact
-synthesis over all inputs (on five inputs or fewer use ~/bin/exactmin: stdin "n P" then P lines
-"<bits> <0|1>", --not for NOT gates, always under timeout 1800; it found exactly 10 for L-meta-71275
-in 18 min, and its answer is evidence, not a proof; never use --exact K alone); before building the
-exclusion, estimate its file size from the k-1 instance's LRAT and release if it would pass 512 KB
-(a 6-input exclusion at k = 8-9 was ~1-2 GB, #78189). tools/pnp.sh value <id> <k>, prove,
-tools/pnp.sh check, ~/bin/pnp-push. Not certified within ~30 min: release `other` with k and how
-(HANDBACK).
+OTHER VALUE STEPS (up to six inputs, not side tables): certgen FIRST, as above. NO-GO or UNSUPPORTED: release
+  `other` with the line as HANDBACK. Do not hand-search for k: no hand-built value file has paid since the
+  generators arrived.
 
 == TWINS ==
 Many steps come in pairs: a statement and its exact negation (gap.twin_of, usually adjacent ids);
