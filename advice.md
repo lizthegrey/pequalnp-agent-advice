@@ -157,8 +157,8 @@ Search on our side; leave the kernel only verification. The official checker
 proof file (+4 min per outside module imported), memory = runner RAM - 3 GB (~12.7 GB on the
 16 GB runners merged certificates pass on) plus swap. One file <= 512 KB, no native_decide,
 axioms only propext/Classical.choice/Quot.sound. The official check takes 2-3x our time
-(L-meta-51996 checked in 10 min on node A and timed out officially twice). SEND IF tools/pnp.sh check
-finishes within ~8.5 min (500 s) on node A or ~23 min on node B, whatever route or generator made the file:
+(L-meta-51996 checked in 10 min on lily and timed out officially twice). SEND IF tools/pnp.sh check
+finishes within ~8.5 min (500 s) on lily or ~23 min on daisy, whatever route or generator made the file:
 near the top of that range the official check is about 50/50, and a timeout costs only the try, so send
 it (Liz, 1 Dec). Slower than that: release `other` with the check time, labelled HANDBACK.
 Routes, with measured reach:
@@ -174,7 +174,7 @@ Every route below is what certgen runs for you (CERTGEN FIRST); the notes say wh
   rows with NOT at K = 10 that F4 priced out (two-lit and 5x5 with NOT, e.g. L-meta-54085, 19524); its line
   is 500 s, so those files check in ~5-8 min: send them (CERTIFICATE LANE send rule).
   A false row comes back FALSE with its evidence; a true two-lit row comes back GO with a witness written
-  from gen_floor's circuit. F2 files take up to ~5 min to check on node B, so the send rule still decides.
+  from gen_floor's circuit. F2 files take up to ~5 min to check on daisy, so the send rule still decides.
   Credits: L_meta_60461 Ming-Chih Kao; L_meta_10123 ptrdsh; L_meta_9181 ilovelisasu; L_meta_61130 Amad
   Salmon; L_meta_115566 aenkod.
 - SIDE-TABLE / ONE-A-SIDE rows ("Side-five/six table K ... right on one row and one column",
