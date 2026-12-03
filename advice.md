@@ -134,6 +134,8 @@ AT MOST ONE NOT (notCount) rows certgen calls UNSUPPORTED: work them, but for 10
 (hand circuit, annealing, a quick solver run with its control). No circuit at the bound by then: release
 `other` with the best circuit size and any floor you have, labelled HANDBACK, and BANK an unfinished search.
 Not longer: L-meta-133972 (3 Dec) ran 55 min / 7.5 CPU-h of SAT and annealing and found nothing (Liz, 3 Dec).
+Many are false: on comparable merged tables one NOT gate saves 0 or 1 gates about half the time, and
+three solver measurements (by NOT position, with the NOT gate's function given) found no known circuit.
 Any other search for a circuit at the bound s (SAT, annealing or other; for this unit or its twin)
 starts in the SAME launch as its control at s+1 (solve --control does this). Once the control answers,
 the s search gets 3x the control's time, whatever the method; still silent, release.
