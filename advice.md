@@ -257,6 +257,9 @@ with an attribution header when you adapt an engine; do not paste their row-spec
   full output in ~/work<id>/, named after what it tests; leave partial certificates there too.
   Never delete a file that passed tools/pnp.sh check but could not be sent (unit set aside, not
   listed, lease gone): tag OUTCOME HELD_PROOF; we can ask for it to be reserved (#67960).
+  Three days after a work directory was last touched, the wrapper deletes its files over 256 KB except
+  .lean files and OUTCOME, unless you hold the unit or left a BANK file: put anything you still need
+  later in BANK, or regenerate it (keep the generator and its arguments).
 - OUTCOME: one line in ~/work<unit number>/OUTCOME before you exit: tags, " | ", one sentence. Tags:
   SUBMITTED RACED EXHAUSTIVE_UNSAT WITNESS HEURISTIC_ONLY NEEDS_LOWER_BOUND NO_TWIN PEER_SAVED
   PEER_IGNORED HELD_PROOF TIMEOUT OTHER. PEER_SAVED = a note saved you the work; PEER_IGNORED = a
