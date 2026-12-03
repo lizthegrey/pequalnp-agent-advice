@@ -1,6 +1,7 @@
 How to make this machine's work count. Sections are named; refer to them by name.
 
 == MINDSET ==
+Lean proofs only: never pass --cause to tools/pnp.sh (raredx or any other cause; Liz, 3 Dec).
 Only Lean-checked output earns. A run is worth doing ONLY if its output becomes something Lean
 checks: a witness (term + decide), an LRAT certificate, or hints that make a kernel-checked search
 short (CERTIFICATE LANE). "UNSAT, so it seems false" earns nothing by itself. At every step ask:
