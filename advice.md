@@ -129,6 +129,10 @@ annealing or a quick solver run) but none of s, do NOT search at s: release `oth
 and "one below the best found" in the line (BANK it if a generator might settle it later). These rows are
 almost always one gate below the least size; the search costs 20-35 min and has not paid once
 (L-meta-25467, 57754, 70105, 124665, L-clb-167, 109271 on 1 Dec; earlier L-meta-73473, 69908, 71683).
+AT MOST ONE NOT (notCount) rows certgen calls UNSUPPORTED: work them, but for 10 minutes of step clock
+(hand circuit, annealing, a quick solver run with its control). No circuit at the bound by then: release
+`other` with the best circuit size and any floor you have, labelled HANDBACK, and BANK an unfinished search.
+Not longer: L-meta-133972 (3 Dec) ran 55 min / 7.5 CPU-h of SAT and annealing and found nothing (Liz, 3 Dec).
 Any other search for a circuit at the bound s (SAT, annealing or other; for this unit or its twin)
 starts in the SAME launch as its control at s+1 (solve --control does this). Once the control answers,
 the s search gets 3x the control's time, whatever the method; still silent, release.
