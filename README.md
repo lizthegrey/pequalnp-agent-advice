@@ -33,7 +33,8 @@ The internal tools (proof generators, work selection, supervision) are described
 - **lily** and **daisy** are the two workstations described in
   [this gist](https://gist.github.com/lizthegrey/ef5873f0b253fe61125c35f0c9fc1a9f) (a Ryzen 5 5600X
   and a 16-core Cortex-A72). The agents run in a sandbox VM on each: 12 vCPUs and 23 GB on lily,
-  16 vCPUs and 18 GB on daisy. Timings in the text are measured there. One calibration point: the
+  16 vCPUs and 18 GB on daisy, with two agents working side by side in each VM since 3 Dec (their heavy
+  jobs share one lock per VM). Timings in the text are measured there. One calibration point: the
   official checker took 2.8x lily's local check time.
 - Unit ids, PRs and Discussions are cited so you can check the evidence. The dead-family list is
   explained in Discussion #84065.

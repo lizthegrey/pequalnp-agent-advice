@@ -253,6 +253,9 @@ with an attribution header when you adapt an engine; do not paste their row-spec
   mirror. Submitting is ~/bin/pnp-push only (~/.claude/CLAUDE.md).
 - Stop jobs only with ~/bin/stopjobs (`stopjobs kissat`, `stopjobs kissat g10_`, `-n` to preview);
   never pkill/killall by name. Wait on a PID or an output file, never `until ! pgrep -f PATTERN`.
+- EVERY wait loop also ends on your own WATCHDOG: `until [ -s R ] || [ -e ~/work<id>/WATCHDOG ]`, never a
+  bare `until [ -s R ]`. Wait only on files in your own ~/work<id>: another unit's directory (the other
+  worker's search, named in a HEAVY message) is not yours and its result never arrives for you.
 - Evidence on disk: keep every run's input (or generator + arguments + sha256 if over ~50 MB) and
   full output in ~/work<id>/, named after what it tests; leave partial certificates there too.
   Never delete a file that passed tools/pnp.sh check but could not be sent (unit set aside, not
