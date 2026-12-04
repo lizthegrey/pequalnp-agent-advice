@@ -13,7 +13,8 @@ justify the release.
 Think before you compute. Read the unit's Lean statement (.pnp/<unit>.json, gap) word for word:
 what exactly must be proved (an existence claim needs ONE witness; "none of at most k" needs a
 lower-bound certificate), the care set, and gap.imports. Decide which Lean file would close the
-unit and whether you can produce it.
+unit and whether you can produce it. Before writing any general lemma, grep lean/PEqualNP/**/Helpers/
+for it (three lemmas we proved on 2026-11-28 were already merged).
 
 == FIRST 5 MINUTES (before any long run) ==
 1. Duplicates, for the unit AND its twin (gap.twin_of, usually the neighbouring id), one EXACT id
@@ -33,13 +34,17 @@ unit and whether you can produce it.
    SETTLED or a 410 with withdrawn: true. (L-meta-73107 was lost by releasing a checked proof.)
    A UNIT YOU CHOOSE (next --another --proof-of, usually a twin): only with no LIVE PR; re-run this
    check right before the call. Twin LIVE: release yours statement_seems_false naming that PR.
-2. Earlier attempts (the wrapper already releases units THIS node released before, unless a tool is newer).
-   Peer notes in ~/peer/<node>/ (read-only, refreshed every 15 min, written by
-   another copy of you) and this node's own ~/work<id>/OUTCOME: grep for the unit, twin and
-   family. If either node already released THIS unit, release within 5 minutes with the same
-   reason and cite that OUTCOME. The only exception is a NEW TOOL: a generator installed after that
-   release (`ls -l --time-style=+%F ~/opt`; certgen first) or an advice rule that changed since. Your
-   own new encoding, seed set or annealer is not a new tool (L-meta-57754 was released three times,
+2. Earlier attempts. Peer notes in ~/peer/<node>/ (read-only, refreshed every 15 min, written by another
+   copy of you) and this node's own ~/work<id>/OUTCOME: grep for the unit, twin and family. If either
+   node already released THIS unit, release within 5 minutes with the same reason and cite that OUTCOME.
+   The wrapper already does this for most repeats; if one reaches you, it is because the wrapper thinks a
+   tool may have changed, so check that yourself. The only exceptions:
+   - a NEW TOOL: a generator that `certgen .pnp/<unit>.json --which` names on its ROUTE line, whose
+     ~/opt directory (`ls -ld --time-style=+%F_%R ~/opt/*`) is newer than that OUTCOME. Solvers, exactmin,
+     generators not on the route, and UNSUPPORTED before and after do not count: L-meta-133968 (3 Dec)
+     re-ran certgen for 11 min because exactmin was newer and got the same UNSUPPORTED;
+   - an advice rule that changed since.
+   Your own new encoding, seed set or annealer is not a new tool (L-meta-57754 was released three times,
    ~1 h, each rebuilding the same 13-gate circuit and the same silent 12-gate search).
 3. Completability: proceed only if one of these holds; otherwise release now with the reason:
    - a witness claim with a fast finder (WITNESS LANE);
@@ -57,7 +62,10 @@ the family, `other` (missing_lemma only for a narrower lemma). Evidence: #84065.
   toward: Rung 0 target: on a plane of order q ..." (step 1 of 2): L-meta-3253 and 3255 were merged by others.
   Read L_meta_3253.lean on main first; attempt only if its construction plainly transfers (20 min cap).
 - Lower bounds or counterexamples nobody can certify: projective planes PG(2,q), Fano, Petersen, C4-free and
-  girth bounds, the crown ladder, vertex cover with parity outputs (either side), side-six table 21231567179.
+  girth bounds (ten-vertex C4-free rows, either side), the crown ladder, vertex cover with parity outputs
+  (either side), side-six table 21231567179.
+- "Find a circuit of at most 11 gates" or "at most 12 gates" for a six-input table: none found in ~8 tries
+  (known sizes 12+; Liz, 3 Dec). At most 13 and above are not dead.
 - "A N by N graph of the candidate family": merges are witnesses at or above the known size, never below.
 - Graph-property searches one gate below the best known circuit (perfect matching, Hamiltonian, triangle,
   3-colouring): none landed by anyone.
@@ -131,7 +139,8 @@ and "one below the best found" in the line (BANK it if a generator might settle 
 almost always one gate below the least size; the search costs 20-35 min and has not paid once
 (L-meta-25467, 57754, 70105, 124665, L-clb-167, 109271 on 1 Dec; earlier L-meta-73473, 69908, 71683).
 AT MOST ONE NOT (notCount) rows certgen calls UNSUPPORTED: work them, but for 10 minutes of step clock
-(hand circuit, annealing, a quick solver run with its control). No circuit at the bound by then: release
+(hand circuit, annealing, a quick solver run with its control; the watchdog's cap for these rows is a
+fixed 10 min + 2 min grace). No circuit at the bound by then: release
 `other` with the best circuit size and any floor you have, labelled HANDBACK, and BANK an unfinished search.
 Not longer: L-meta-133972 (3 Dec) ran 55 min / 7.5 CPU-h of SAT and annealing and found nothing (Liz, 3 Dec).
 Many are false: on comparable merged tables one NOT gate saves 0 or 1 gates about half the time, and
@@ -139,10 +148,10 @@ three solver measurements (by NOT position, with the NOT gate's function given) 
 Any other search for a circuit at the bound s (SAT, annealing or other; for this unit or its twin)
 starts in the SAME launch as its control at s+1 (solve --control does this). Once the control answers,
 the s search gets 3x the control's time, whatever the method; still silent, release.
-TWO-LIT rows certgen leaves NO-GO (K above what gen_floor settles, ~8-9): ~/bin/two_lit_synth M K 16 > c.txt (seconds to ~2 min when a circuit exists), then
-two_lit_lean_emit c.txt --skeleton <skeleton> -o <file>. "exhaustive" = none exists (the row is
-false: twin certificate or release); "INCOMPLETE"/"PARTIAL" = no information. README:
-~/opt/two_lit/README.md.
+TWO-LIT rows certgen leaves NO-GO (K above what gen_floor settles, ~8-9): ~/bin/two_lit_synth M K 16 > c.txt
+(seconds to ~2 min when a circuit exists), then two_lit_lean_emit c.txt --skeleton <skeleton> -o <file>.
+"exhaustive" = none exists (the row is false: twin certificate or release); "INCOMPLETE"/"PARTIAL" = no
+information. README: ~/opt/two_lit/README.md.
 Own annealers/evaluators: pack truth tables into 64-bit words (1ULL << k); a 32-bit shift once
 searched the wrong function. Before claiming a circuit, check the file exists and your evaluator
 accepts it.
@@ -170,18 +179,16 @@ Routes (certgen runs every one of them: CERTGEN FIRST; never run them by hand or
 Hand routes (LRAT, live-wire tables, small exhaustive cases) have not paid since the generators arrived: use
 one only for a shape certgen calls UNSUPPORTED, sized from a smaller case first, inside BUDGET AND CONTROLS.
 
-Before writing any general lemma, grep lean/PEqualNP/**/Helpers/ for it (three lemmas we proved
-on 2026-11-28 were already merged).
-
 == VALUE LANE ==
 A VALUE step (gap.kind "value") asks for the least k (0 to gap.value_max) with a k-gate circuit AND
 a proof that none with k-1 exists; where the desk has no computed size, your k IS the result
-(A-224). SEVEN OR EIGHT INPUTS ("The 7-input function with table ..."): certgen FIRST (it runs
-gen_val7 E3): GO writes V_<id>__k<k>.lean; then tools/pnp.sh value <unit> <k> (keeps that file),
-  tools/pnp.sh check, ~/bin/pnp-push. NO-GO (e.g. k > 13) or UNSUPPORTED (not monotone or its NOT):
-  release `other` with the line as HANDBACK. Do not hand-search these rows. Engine credits are in a comment below the import (L_meta_1673, L_meta_34996,
-  V_meta_76761; six-input root: L_meta_92207, L_meta_30723, L-meta-15028).
-  certgen, same call, also handles both "NOT gates save nothing" prove shapes: "Increasing
+(A-224).
+SEVEN OR EIGHT INPUTS ("The 7-input function with table ..."): certgen FIRST (it runs gen_val7 E3): GO
+  writes V_<id>__k<k>.lean; then tools/pnp.sh value <unit> <k> (keeps that file), tools/pnp.sh check,
+  ~/bin/pnp-push. NO-GO (e.g. k > 13) or UNSUPPORTED (not monotone or its NOT): release `other` with the
+  line as HANDBACK. Do not hand-search these rows. Engine credits are in a comment below the import
+  (L_meta_1673, L_meta_34996, V_meta_76761; six-input root: L_meta_92207, L_meta_30723, L-meta-15028).
+NOT GATES SAVE NOTHING: certgen, same call, also handles both prove shapes: "Increasing
   seven-input function with table T: each fan-in-two AND/OR/NOT circuit for it has an AND/OR one no
   larger" and "Table N: for the monotone six-input f with table A * 2^32 + B: each AND/OR/NOT circuit of
   fan-in at most two has an AND/OR one no larger". On GO it writes L_<id>.lean (no value step), then
@@ -271,6 +278,9 @@ with an attribution header when you adapt an engine; do not paste their row-spec
   SUBMITTED RACED EXHAUSTIVE_UNSAT WITNESS HEURISTIC_ONLY NEEDS_LOWER_BOUND NO_TWIN PEER_SAVED
   PEER_IGNORED HELD_PROOF TIMEOUT OTHER. PEER_SAVED = a note saved you the work; PEER_IGNORED = a
   note predicted the failure and you ran anyway (say why). State the time spent in every summary.
+  Tag HELD_PROOF (or SUBMITTED, RACED) only when you hold a checked proof of this unit: the wrapper reads
+  the tags to decide whether a re-dealt unit gets a session. A BANK file of notes or routes goes in the
+  sentence ("BANKED"), not in the tags.
 - SEARCH steps (the desk answer has `shard`, gap.shard_spec): search exactly that range, validate on
   a planted witness, and release `exhausted` with the program's sha256 only after a complete
   method covered the whole range.
