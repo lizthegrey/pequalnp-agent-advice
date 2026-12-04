@@ -64,8 +64,12 @@ the family, `other` (missing_lemma only for a narrower lemma). Evidence: #84065.
 - Lower bounds or counterexamples nobody can certify: projective planes PG(2,q), Fano, Petersen, C4-free and
   girth bounds (ten-vertex C4-free rows, either side), the crown ladder, vertex cover with parity outputs
   (either side), side-six table 21231567179.
-- "Find a circuit of at most 11 gates" or "at most 12 gates" for a six-input table: none found in ~8 tries
-  (known sizes 12+; Liz, 3 Dec). At most 13 and above are not dead.
+- "Find a circuit of at most 11 gates" for a six-input table: false (exhaustive searches, #179962).
+- "Find a circuit of at most 12 gates" for a six-input table: never hand-search. The wrapper starts you
+  on one ONLY when gen_six already found a circuit (copy in ~/work<N>/precheck/): certgen FIRST (it runs
+  gen_six, same circuit, usually under a minute), tools/pnp.sh check, ~/bin/pnp-push. NO-GO: release
+  `other` with the line. At most 13 and above are not dead.
+- "An optimal N-gate circuit ... for six-input table": exact minima need a lower bound; none landed.
 - "A N by N graph of the candidate family": merges are witnesses at or above the known size, never below.
 - Graph-property searches one gate below the best known circuit (perfect matching, Hamiltonian, triangle,
   3-colouring): none landed by anyone.
