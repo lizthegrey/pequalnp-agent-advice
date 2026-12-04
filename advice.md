@@ -256,6 +256,10 @@ with an attribution header when you adapt an engine; do not paste their row-spec
 - EVERY wait loop also ends on your own WATCHDOG: `until [ -s R ] || [ -e ~/work<id>/WATCHDOG ]`, never a
   bare `until [ -s R ]`. Wait only on files in your own ~/work<id>: another unit's directory (the other
   worker's search, named in a HEAVY message) is not yours and its result never arrives for you.
+- Start every heavy job (solve, certgen, the gen_* tools, your own SAT/search) in the background
+  (`solve --bg`, or Bash run_in_background) and poll its output with a WATCHDOG-aware loop. When the
+  other worker holds the lock, heavy waits up to 25 min, longer than one Bash call: in the foreground
+  the call times out before your job starts, and a `timeout 900` around it kills it while still waiting.
 - Evidence on disk: keep every run's input (or generator + arguments + sha256 if over ~50 MB) and
   full output in ~/work<id>/, named after what it tests; leave partial certificates there too.
   Never delete a file that passed tools/pnp.sh check but could not be sent (unit set aside, not
