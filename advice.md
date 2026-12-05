@@ -164,13 +164,21 @@ accepts it.
 A counterexample or lower bound counts only as a Lean proof, usually of the negated twin (TWINS).
 Search on our side; leave the kernel only verification. The official checker
 (.github/workflows/authoritative.yml): 2 cores, 3 Lean threads, a TIME LIMIT OF 20 MINUTES for the
-proof file (+4 min per outside module imported), memory = runner RAM - 3 GB (~12.7 GB on the
-16 GB runners merged certificates pass on) plus swap. One file <= 512 KB, no native_decide,
-axioms only propext/Classical.choice/Quot.sound. The official check takes 2-3x our time
+proof file (+4 min per outside module imported), memory = runner RAM - 3 GB (12.9 GB on the
+16 GB runners merged certificates pass on), counting the Mathlib files Lean maps; past it the runner
+swaps. One file <= 512 KB, no native_decide, axioms only propext/Classical.choice/Quot.sound. The
+official check takes 2-3x our time
 (L-meta-51996 checked in 10 min on lily and timed out officially twice). SEND IF tools/pnp.sh check
 finishes within ~8.5 min (500 s) on lily or ~23 min on daisy, whatever route or generator made the file:
 near the top of that range the official check is about 50/50, and a timeout costs only the try, so send
 it (Liz, 1 Dec). Slower than that: release `other` with the check time, labelled HANDBACK.
+MEMORY CAP (5 Dec): every lake/lean here is held to that 12.9 GB. Past it the build is ended (exit 137) with a
+line starting "MEMORY CAP"; officially that file would crawl in swap to the time limit (L-clb-306 did, twice).
+Never send it and never route around the cap. If one large `decide +kernel` is the cause, split it: a `def`
+for the summand, one `theorem ... := by decide +kernel` per value of the outermost bound variable, joined with
+`fin_cases` + `exacts [...]` and then `Finset.sum_congr`; the kernel frees memory between declarations
+(L-clb-306: 17 GB as one decide, 8.1 GB and 564 s as 25). A "memory note" (over 75% of the cap) means the
+official check may swap: record the peak in OUTCOME.
 Routes (certgen runs every one of them: CERTGEN FIRST; never run them by hand or edit their files):
 - gen_floor: AND/OR floors and false "at most K" rows to K ~10 on tables up to 8x8; rows with NOT to K
   ~8-10; side-five tables to K ~9. Side-six tables are out of its reach.
