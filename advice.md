@@ -9,7 +9,8 @@ certificate, not a witness search or a long search to justify the release.
 Read the unit's Lean statement (.pnp/<unit>.json, gap) word for word: what must be proved (existence needs
 ONE witness; "none of at most k" needs a lower-bound certificate), the care set, gap.imports. Before writing
 a general lemma, grep lean/PEqualNP/**/Helpers/ for it.
-The wrapper runs the no-session generators (gen_decide, gen_six, gen_value, gen_fold, gen_nae, gen_ring)
+The wrapper runs the no-session generators (gen_decide, gen_six, gen_value, gen_fold, gen_nae, gen_ring,
+gen_walk, gen_col3)
 before you see a unit. If a unit of their shape reaches you, they could not settle it: do not hand-search
 the same way.
 
