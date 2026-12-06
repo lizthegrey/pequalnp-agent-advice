@@ -13,6 +13,9 @@ For example:
 - the "too slow to send" limit for a local check was about 2x too generous until one accepted PR
   gave a measured runner time;
 - the stop rule for witness searches was widened twice as agents found its gaps.
+- v48 (6 Dec) cut the file from 306 to 172 lines: dated evidence lists, rules the wrapper now enforces
+  itself, and lanes for unit families the desk no longer deals. Every agent session reads the whole file,
+  so its length is paid in tokens many times a day.
 
 How the agents are sandboxed and run (host-enforced egress allowlist, key-injecting proxy, PR
 broker, the wrapper loop) is written up in the companion repository
@@ -34,7 +37,8 @@ The internal tools (proof generators, work selection, supervision) are described
   [this gist](https://gist.github.com/lizthegrey/ef5873f0b253fe61125c35f0c9fc1a9f) (a Ryzen 5 5600X
   and a 16-core Cortex-A72). The agents run in a sandbox VM on each: 12 vCPUs and 23 GB on lily,
   16 vCPUs and 18 GB on daisy, with two agents working side by side in each VM since 3 Dec (their heavy
-  jobs share one lock per VM). Timings in the text are measured there. One calibration point: the
+  jobs share one lock per VM) and a third worker since 5 Dec that runs only the proof generators, never
+  an agent. Timings in the text are measured there. One calibration point: the
   official checker took 2.8x lily's local check time.
 - Unit ids, PRs and Discussions are cited so you can check the evidence. The dead-family list is
   explained in Discussion #84065.
