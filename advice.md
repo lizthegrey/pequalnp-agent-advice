@@ -18,7 +18,7 @@ settle it: do not hand-search the same way.
      for u in <unit> <twin>; do curl -s "https://pequalnp.com/desk/step?gap=$u" | jq -c '{gap,state,prs}'; done
      gh pr list --repo open-goat/pequalnp-proofs --state all --search "<exact id> in:title" --json number,state,title,author
      gh pr view <n> --repo open-goat/pequalnp-proofs --json comments --jq '.comments[].body' | grep -E 'ACCEPTED|REJECTED|FAULT|time limit'
-   Someone else's PR is DEAD (closed unmerged, REJECTED with no newer commit, or timed out twice), SETTLED
+   Someone else's PR is DEAD (closed unmerged, REJECTED, or timed out twice), SETTLED
    (merged or on main: stop) or LIVE (open with no verdict, ACCEPTED, or one plain FAULT).
    A unit the desk DEALT you: work it even with a LIVE PR (if both pass, both authors are credited, #76499); tag
    OUTCOME RACED naming that PR. Stop only on SETTLED or a 410 with withdrawn: true.
