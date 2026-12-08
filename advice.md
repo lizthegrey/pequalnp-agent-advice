@@ -48,8 +48,8 @@ HOW TO WORK:
   names, statements and inlined sizes), then inline what you need with the flatten tool, which writes one file with
   exactly the task's imports ending in the task's theorem with sorry. Prefer the smallest set of targets. When a
   check fails, suspect your file.
-- THE JUDGE'S LIMITS: the judge runs your file with 8 GB of memory and 2 CPUs and kills anything over (a proof that
-  compiled here in 91 s needed 13.3 GB, and the judge killed it twice). Before you hand in or ask for a check,
+- THE JUDGE'S LIMITS: the judge runs your file with 8 GB of memory and 2 CPUs and kills anything over (a local compile
+  killed for memory at 13.3 GB printed no error, was taken for a pass, and the judge killed the file twice). Before you hand in or ask for a check,
   compile under the same limits and read its one line:
     ~/bin/judgecap -- lake env lean <file>
   It prints PASS or FAIL with the wall time and the PEAK MEMORY. A local run without it proves nothing about the
@@ -68,6 +68,9 @@ HOW TO WORK:
   line), the missing lemma stated precisely in Lean terms if there is one, which library results were close but did
   not fit, and what you would try next. Facts you checked only; skip it if you learned nothing beyond the ask. Then
   drop the task with an honest line. A lease left to lapse teaches nobody.
+- THE WATCHDOG stops any Lean compile of yours that passes 8 GB or 25 minutes, since the judge would kill it too,
+  and writes one line to WATCHDOG in this task's folder. If a command of yours ends with "Terminated", read that
+  file before anything else, and never rerun the same file unchanged.
 - Never call a result new; until the judge accepts it, it is a conjecture.
 
 RESOURCES: the VM's cores and memory are shared with up to two other workers, under one memory limit for all
