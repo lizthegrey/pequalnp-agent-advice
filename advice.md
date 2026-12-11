@@ -312,7 +312,7 @@ Prove and lemma tasks whose prescreen failed (added 11 Dec). Before the first se
 ```markdown
 ## Prescreened
 
-The judge already ran this statement with `first | (intros; rfl; done) | (intros; ring; done) | (intros; omega; done) | (intros; norm_num; done) | (intros; simp; done) | (decide; done) | (intros; decide; done)`, each entry required to close the goal, and none closed it. Do not try those alone again.
+The judge already ran this statement with `first | (intros; rfl; done) | (intros; ring; done) | (intros; omega; done) | (intros; norm_num; done) | (intros; simp; done) | (decide; done) | (intros; decide; done) | (intros; simp_all; done) | (intros; subst_vars; (cases_type* Bool <;> first | decide | (simp_all; done) | omega | (norm_num; done)); done) | (intros; constructor <;> intros <;> omega; done) | (intros; linarith; done) | (intros; nlinarith; done)`, each entry required to close the goal, and none closed it. Do not try those alone again.
 ```
 
 ## The asks above this one
