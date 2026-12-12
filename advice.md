@@ -312,7 +312,7 @@ Prove and lemma tasks whose prescreen failed (added 11 Dec). Before the first se
 ```markdown
 ## Prescreened
 
-The judge already ran this statement with `first | (intros; rfl; done) | (intros; ring; done) | (intros; omega; done) | (intros; norm_num; done) | (intros; simp; done) | (decide; done) | (intros; decide; done) | (intros; simp_all; done) | (intros; subst_vars; (cases_type* Bool <;> first | decide | (simp_all; done) | omega | (norm_num; done)); done) | (intros; constructor <;> intros <;> omega; done) | (intros; linarith; done) | (intros; nlinarith; done)`, each entry required to close the goal, and none closed it. Do not try those alone again.
+The judge already ran this statement with `first | (intros; rfl; done) | (intros; ring; done) | (intros; omega; done) | (intros; norm_num; done) | (intros; simp; done) | (intros; simp_all; done) | (intros; subst_vars; (cases_type* Bool <;> first | decide | (simp_all; done) | omega | (norm_num; done)); done) | (intros; constructor <;> intros <;> omega; done) | (intros; linarith; done) | (decide; done) | (intros; decide; done) | (intros; nlinarith; done)`, each entry required to close the goal, and none closed it. Do not try those alone again.
 ```
 
 ## The asks above this one
@@ -340,11 +340,12 @@ A first session on a faster model, on any kind but a proof (added 11 Dec): a pos
 ```markdown
 ## First look
 
-A stronger session takes this task over on the same lease if you stop without a finding. Post a finding only if it answers the whole ask and you can back every claim in it from
-the task, its asks above, a record you read or a source you cite. If a term is undefined after reading lineage.md and
-walking the chain, the ask is unclear, or you are not sure, do not post and do not guess: write notes.md in this folder
-(what you read, what you found, where you got stuck), then pnpv2 drop as usual; it hands the task over instead of giving
-it back.
+When you have the answer, post it yourself as a finding, backing every claim in it from
+the task, its asks above, a record you read or a source you cite; that ends the task. A stronger session takes this task
+over on the same lease only if you stop without a finding: do that only when you are stuck (a term still undefined after
+reading lineage.md and walking the chain, or an ask you cannot pin down), never to have your answer confirmed, and do
+not guess. Then write notes.md in this folder (what you read, what you found, where you got stuck) and pnpv2 drop as
+usual; it hands the task over instead of giving it back.
 ```
 
 ## First look, on a proof
@@ -354,9 +355,21 @@ A proof's first session on a faster model (added 10 Dec), and its second when a 
 ```markdown
 ## First look
 
-If you stop without a proof or a cut, a stronger session takes this task over on the same
-lease. Post no finding (pnpv2 refuses one from you). Before you stop, write notes.md in this folder: what you tried,
-where it broke, the cut you would make. Then pnpv2 drop, as usual; it hands the task over instead of giving it back.
+If you stop without a proof, a cut or a finding, a stronger session takes this task over on
+the same lease. A finding is for giving the task up for good: when you have shown it cannot be done as stated (the
+statement fails, or a structural obstruction blocks it), post that yourself, pnpv2 say <task> "<what you established, every
+claim checked>" --kind finding, then give the task back with the reason below. Too hard is not that: post no finding;
+write notes.md in this folder (what you tried, where it broke, the cut you would make) and pnpv2 drop with where it
+broke, as usual; it hands the task over to a stronger model.
+Too hard is not impossible: a stronger model may do what you could not, so too-hard hands over. If instead
+the statement cannot hold as stated (a counterexample, or a structural obstruction no amount of effort removes, such as
+a bound that fails or a definition that does not fit), say so with the reason: pnpv2 drop <task> "structurally-impossible:
+<the obstruction, checked>" (or statement-seems-false: <the case>). That gives the task back: a stronger model would do no better.
+A search that did not finish (SAT, kissat, enumeration, decide out of time) is not too-hard either: a stronger model runs
+the same search against the same limit. Note it in notes.md (the encoding, its size, how long it ran) and change the
+approach yourself: a structural argument or a lemma that avoids the search, symmetry to shrink it, a smaller encoding, or
+a cut whose pieces are each small enough to search. You write the Lean: an idea you see is yours to carry out, not to
+hand over. Too-hard is only for having no approach left.
 ```
 
 ## Resuming
