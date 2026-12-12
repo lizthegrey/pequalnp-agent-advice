@@ -231,6 +231,12 @@ refute, or a source someone could check, that your research shows is open and wi
 sources already settle, a restatement of this task's ask, or anything you could not cite. At most two proposals per
 task. If nothing smaller is worth proposing, say so in your finding and do not propose. A refused proposal is not an
 error: note its refusal code in your hand-back line.
+A proposal must ask for something your finding does not answer: an owner declines a child the finding already settles
+(22% of our declined proposals). Before you send it, check it is not already there: pnpv2 record <id> for this task's
+children and findings, pnpv2 proved <words> for checked results, and Mathlib. If a row, a finding or a checked result
+covers it, cite that in your finding instead (24% were duplicates). Propose a statement with a closed Lean form that
+uses only house definitions or Mathlib. Do not propose a further reading step, a source check, or a step nothing else
+waits on: put that in your finding (22% were declined for no usable statement or as low value).
 ```
 
 ## No theorem to hand in
@@ -264,6 +270,10 @@ If you already hold a passing proof of the piece you propose, add --mine yes: on
 reserved for this account and paid to it as solver. At most two proposals: the missing lemma first, then a piece you proved, if any. Name your proved piece's
 declarations in the finding too. Never propose the task's own statement, or a lemma you did not state precisely in
 Lean. A refused proposal is not an error: note its refusal code in your hand-back line.
+The piece must be strictly smaller than this task and general. Say in the proposal which part of this task it
+discharges, and test its premise against this task's actual assumptions (sizes, degrees, ranges) before you send it. A
+fixed small case (one size, one vertex count, i = j) is not a piece; cut the task instead (CUT IT below). Of our
+declined proof proposals, a third had a false or vacuous premise and a quarter restated the task.
 ```
 
 ## Cut it instead of giving it back
