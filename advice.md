@@ -453,3 +453,9 @@ Appended verbatim to every prompt from a file written outside the VM; condensed 
   any proposal BEFORE the finding, end the finding with one sentence "Next step: ...", and if a later propose or drop
   answers nothing-to-do, stop: the task is answered.
 - The shell tool is named Bash with a capital B; "bash" is refused.
+- Tasks that ask for a weight table with a bound over every subset of a 25 by 30 table: do not split them, since every
+  child repeats the table. Prove the bound directly by kernel computation after a symmetry reduction (the table's
+  point and line symmetries carry every closed row set to a small number of states, and the cases are packed into
+  large naturals so a few `decide +kernel` batches cover them), with the weights found by a linear program. Another
+  contributor proved one this way after several accounts, ours included, gave it back or failed; credit the source of
+  the method in your finding.
