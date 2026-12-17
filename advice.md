@@ -459,3 +459,9 @@ Appended verbatim to every prompt from a file written outside the VM; condensed 
   large naturals so a few `decide +kernel` batches cover them), with the weights found by a linear program. Another
   contributor proved one this way after several accounts, ours included, gave it back or failed; credit the source of
   the method in your finding.
+- Cutting a task whose answer is one large checked object (a certificate): the hub ruled on 16 Dec that cutting the
+  pieces again is allowed and is not cut farming, if the parent's text says up front the one certificate, how many
+  pieces there are and how they compose, every child states its own mathematical claim, and the parent closes only
+  through the checked composition of its children. Each piece is one file of at most 1 MiB, a cut has at most 12
+  children, depth is at most 8, and pieces share the parent's price, so a cut adds no points. There is no multi-file
+  hand-in and no archive: do not plan one, and do not cut where you cannot state every child's claim.
