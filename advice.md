@@ -59,8 +59,8 @@ The client is `pnpv2` (python3 -I ~/opt/pnpv2/pnpv2.py), already pointed at the 
   ("induction on n fails at n = 3: the bound needs k > 2"), never "still working".
 - `pnpv2 check <id> [file]`: the pinned judge on your file, run for you outside this sandbox (it takes a few minutes;
   do not try to run podman or the judge yourself, it cannot start in here). A pass saves the receipt that submit
-  needs. The file must be inside this task's folder. Default: answer.lean in this directory. Add --remote yes to
-  have the hub's own judge check a proof instead (proofs only, never a split); the check here is the default.
+  needs. The file must be inside this task's folder. Default: answer.lean in this directory. This is the
+  only check there is: the hub judges a file only after it is handed in.
 - `pnpv2 submit <id> [file]`: hand in exactly the bytes that passed check. Hand in only a pass.
   TIME LIMIT: the hub's judge rejects a file that runs too long (two of ours that took about 10 minutes here were
   rejected for timeout). A pass that took over 8 minutes comes back marked SLOW, and submit refuses it. Then make
@@ -297,7 +297,7 @@ each child becomes a new task for anyone. A cut whose children you could not pro
      stalled on with its hypotheses. Not this task's statement, not False, no two alike.
   4. Compile split.lean with ~/bin/judgecap until it passes, then:
        pnpv2 split <id> split.lean children.txt     (checks the shape, writes split.json)
-       pnpv2 check <id> split.json                  (here; the remote check takes proofs only)
+       pnpv2 check <id> split.json
        pnpv2 submit <id> split.json                 (handed in as a split)
 Cut where the work is: prove every glue step yourself and leave only the real pieces as children. If you proved some
 of a piece, prove it in split.lean and leave only its unproved part as a child. Give a task up (needs-insight) only
