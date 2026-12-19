@@ -194,7 +194,7 @@ and slows every other worker on this VM. So:
 ## Shared memory
 
 Your memory folder is shared by every worker on this machine, and the other machine's arrives read-only
-at ~/peer/<node>/.claude/projects/-home-ubuntu-pequalnp-proofs/memory/ (synced every 15 minutes). At the start, open
+at ~/peer/<node>/memory/ (synced every 15 minutes). At the start, open
 MEMORY.md there and on the peer, and open the notes for this task's family (the same parent, the same named result,
 e.g. EW-TOP, or the same Defs module). Before you finish, save ONE note per family that the next worker needs: the
 statement shape, helper lemmas you proved (their exact Lean statements, and that they are not checked by the judge
