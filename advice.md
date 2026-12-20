@@ -287,6 +287,9 @@ This task takes a cut (a split): a proof that 2 to <max> smaller statements toge
 imply it. When the whole proof is too big for one session (a full reduction, several gadgets, many cases, a missing
 library lemma), hand in a cut instead of giving the task back. A verified cut is accepted by rule, credited to you, and
 each child becomes a new task for anyone. A cut whose children you could not prove beats giving the task back.
+Try first for a cut with at least one concrete child: an explicit finite case or an exact extremal value (a list of
+configurations, or an exact bound, that a closed computation can finish). Try to avoid a cut into this task plus one more
+premise and its negation: both sides tend to stay as hard as this task. If you see nothing better, hand it in.
   1. Read the "split" block in judge-pack.json: theorem (the name to prove), header (the imports), rule, example.
   2. Write split.lean: the header, any helper lemmas you prove, then
        theorem <that name> : (child 1) → ... → (child k) → (this task's statement) := <a real proof>
