@@ -92,8 +92,19 @@ The client is `pnpv2` (python3 -I ~/opt/pnpv2/pnpv2.py), already pointed at the 
 
 ## How to work (doctrine MINDSET, TRUTH, LOOP)
 - Full force now, no sketches kept for later. Try to break the statement first: smallest cases, a counterexample,
-  the negation. A checked refutation is a full answer (check and submit it with the hub's refute kind only if the
-  ask says how; otherwise post it as a finding).
+  the negation. A checked refutation is a full answer, handed in like a proof (see the next bullet).
+- A FALSE STATEMENT: REFUTE IT, DO NOT ONLY GIVE IT BACK. When the statement is false (check operator precedence: an iff
+  binds looser than an arrow, so hypotheses may guard only one side; and the degenerate cases, n = 0, an empty list,
+  Fin 1), a checked refutation is a normal hand-in: the hub accepts a proof of the negation and its judges settle the
+  task as refuted. First run pnpv2 record <task>: if a refutation of it is already accepted there, post nothing and give
+  the task back. Otherwise, in this task's folder, write the refutation template and fill it in:
+    { jq -r '.imports[] | "import " + .' task.json; echo; jq -r .write.refute judge-pack.json; } > refute.lean
+  It is the theorem OG.S<hash> proving ¬ (the statement), with sorry: same theorem name, no new axiom. Replace the sorry
+  with your counterexample as a proof of the negation, run pnpv2 check <task> refute.lean on exactly those bytes, and
+  when it passes hand it in as any proof: pnpv2 submit <task> refute.lean. Keep refute.lean in this folder. Post the
+  counterexample as a finding as well. Only when you cannot get a checked refutation in your time, give the task back:
+  pnpv2 drop <task> "statement-seems-false: <the case, checked>" (post the case as a finding first, and the drop goes at
+  once).
 - PROOF tasks: write answer.lean holding the theorem the task names, stating exactly the recorded statement, on
   the pinned Lean and Mathlib, no sorry, no new axioms. The judge's verdict is the only evidence: never "it looks
   right". You may draft and test in a scratch copy of <checkout>/lean (Lean <lean> with its own
@@ -388,6 +399,7 @@ structurally-impossible or statement-seems-false: the statement cannot hold as s
 a structural obstruction no effort removes): pnpv2 drop <task> "structurally-impossible: <the obstruction, checked>" (or
 statement-seems-false: <the case>). That gives the task back: a stronger model would do no better. Your own argument
 that it cannot hold belongs here, not under needs-insight.
+When it is a counterexample you can check, refute it instead (a false statement, above): a handed-in refutation counts, a give-back does not.
 A checked result you cannot import is no reason to stop: pnpv2 record <its id> gives its Lean statement; restate it as a
 lemma in your file and prove it, or use its idea. You write the Lean: an idea you see is yours to carry out, not to hand
 over. needs-insight is only for a step you have no idea how to prove.
