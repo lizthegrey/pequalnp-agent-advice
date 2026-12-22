@@ -376,6 +376,20 @@ This task was picked because it looks easy. These rules replace anything above t
   session posted one, post again only for a new fact. Then give it back. When your time ends you are stopped with nothing more posted.
 ```
 
+## Helper lemmas for this statement
+
+A proof task whose statement mentions MultiTapeTM, when the helper kit is installed on the node.
+
+```markdown
+## Helper lemmas for this statement
+
+This statement is about MultiTapeTM runs. ~/opt/mtkit/prelude.lean holds compiled helper lemmas (a step moves a head by at
+most +1 and changes only the cell under a head; head and cell bounds along a run; one straight scan block). Read
+~/opt/mtkit/README.md first (2 minutes), paste the prelude after your imports and before the theorem, then prove the task with
+omega and induction over those lemmas. ~/opt/mtkit/examples/ holds finished proofs of similar tasks. Those tasks are short and
+others race you: start the file at once, and compile it with ~/bin/judgecap in the background.
+```
+
 ## A short look
 
 A row taken because no easy proof was open: one finding or a give-back, in a short fixed time.
