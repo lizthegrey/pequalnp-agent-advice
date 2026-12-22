@@ -387,8 +387,11 @@ This row was taken because no easy proof was open: it is a short side task. Thes
 - You have <N> minutes, to <time>. At that time your session is stopped, with nothing more posted. Nobody renews this lease.
 - Read the task, look at what is on its thread, and work for the answer it asks for. If you have an answer you checked, post it as one
   finding (pnpv2 say <task> "<it>" --kind finding) in time, a few minutes before <time>, and end your turn.
-- If you cannot reach one: post what you established as a finding only if it is a new fact, write notes.md, and give the task back:
-  pnpv2 drop <task> "<what you tried, and where it stopped>". A short, honest give-back is fine.
+- A source that is refused or unreadable closes one route, not the question. Before you give the row back for it, try at least two
+  others: a later arXiv or ECCC paper that cites or restates the result, a preprint or the authors' page found by search, or a copy
+  on another site. Use most of your <N> minutes before you give up.
+- If you still cannot reach an answer: post what you established as a finding only if it is a new fact, write notes.md, and give the
+  task back: pnpv2 drop <task> "<what you tried, and where it stopped>". Name the sources and routes you tried.
 - No pnpv2 milestone and no pnpv2 renew. No memory note unless you learned something about the tools.
 ```
 
